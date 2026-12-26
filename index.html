@@ -235,6 +235,103 @@ nav{gap:clamp(11px,1.8vw,25px)}
 @media(max-width:840px){.top{grid-template-columns:1fr auto}.columns>section+section{margin-top:16px}.intro{min-height:215px}.intro .welcome{max-width:64%}}
 @media(max-width:640px){.intro .welcome{max-width:100%}.intro h1{font-size:32px}.intro p{font-size:14px}.brand{font-size:19px}#language{font-size:13px}#tools{gap:1px}nav{gap:0}nav button{font-size:11px}.section{flex-wrap:wrap}.line>button{flex-shrink:1}.line>.quiet{flex-shrink:0}.row{flex-wrap:nowrap}.icons{gap:4px}.pair button{flex-wrap:wrap}.welcome .line{font-size:13px}}
 @media(max-width:385px){.brand{font-size:17px}.brand svg{width:22px}nav button{font-size:10px}.guide .panel{padding:14px}.guide p{font-size:14px}}
+.goalTop>.line{margin-bottom:16px;flex-wrap:wrap}
+.goalTop .back{margin:0}
+.goalHero .welcome{width:520px}
+.goalHero h1{margin:8px 0 12px;font-size:clamp(34px,4vw,47px)}
+.goalHero p{max-width:430px;color:#425948}
+.summaryMeters{margin-top:18px}
+.summaryMeters .meter{margin:7px 0 0}
+.summaryMeters .meter+.line{margin-top:12px}
+.goalHero .primary{margin-top:18px}
+.goalColumns{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(330px,1fr);gap:var(--gap);align-items:start}
+.planTools,.key,.stageTitle,.dateLine,.giftLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.planTools,.key{justify-content:space-between;margin-top:18px}
+.planTools .link{margin:0;padding:7px 3px}
+.viewSwitch{display:flex;border-radius:11px;padding:4px;background:#f0f3ef}
+.viewSwitch button{flex:1;padding:8px 13px;font-size:13px;border-radius:8px;color:#55675d}
+.viewSwitch .selected{background:white;box-shadow:0 1px 5px #224d371a;color:var(--teal)}
+.roadPanel .hint{font-size:13px}
+.route{padding:0;list-style:none;margin:23px 0 0}
+.stop{position:relative;display:flex;gap:16px;align-items:flex-start;padding-bottom:29px}
+.stop:not(:last-child):before{content:"";position:absolute;left:19px;width:2px;top:40px;height:calc(100% - 40px);background:#dce7df}
+.stop.met:before{background:#75ae93}
+.stop.end{padding-bottom:0}
+.node{flex:none;display:grid;place-items:center;width:40px;height:40px;border:2px solid #dfe9e2;border-radius:50%;font-weight:650;font-size:14px;color:#527263;background:#f9fbf9}
+.current .node{border-color:#d29949;color:#995813;background:#fff3dc;box-shadow:0 0 0 4px #fff8eb}
+.met .node{color:white;background:var(--teal);border-color:var(--teal)}
+button.node:hover{box-shadow:0 0 0 4px #e0ede5;border-color:#62967a}
+.stop .grow{padding-top:2px}
+.stageTitle{font-size:16px;gap:5px 10px}
+.stageTitle b{font-size:14px;color:var(--teal)}
+.state{font-weight:600;background:#f2f4f2;color:#5e6f67;border-radius:6px;padding:2px 8px;font-size:12px}
+.current .state,.giftLine{background:#fff3df;color:#905316}
+.met .state{background:#e5f3e8;color:var(--teal)}
+.state.delayed{background:#fbe8e2;color:#913f2a}
+.dateLine,.taskDate,.key{color:var(--muted);font-size:13px}
+.dateLine{margin:4px 0;gap:6px}
+.giftLine{display:inline-flex;font-size:13px;padding:4px 9px;border-radius:7px;margin-top:8px;flex-wrap:nowrap}
+.order{display:flex}
+.taskDate{margin-top:16px}
+.daily .row{gap:9px;padding:12px 0;min-height:68px}
+.daily .badge{display:none}
+.daily details{margin-top:15px;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+.daily summary{cursor:pointer}
+.daily details .link{text-align:left;display:block}
+.scrollPlan{overflow-x:auto;border-radius:12px;border:1px solid var(--line);margin-top:10px}
+.gantt{min-width:585px}
+.gRow{display:grid;grid-template-columns:30% minmax(0,1fr);align-items:stretch}
+.gRow+.gRow{border-top:1px solid var(--line)}
+.gTop{font-size:13px;color:#466353;background:#f5f8f4}
+.gTop b{padding:11px 14px}
+.gLabel{display:block;text-align:left;padding:13px 14px;font-size:14px;min-height:64px;overflow-wrap:anywhere}
+button.gLabel:hover{background:#f7faf6}
+.gLabel small{margin-top:3px;font-size:12px}
+.ticks,.bands{display:flex;text-align:center}
+.ticks span,.bands i{flex:1;border-left:1px solid #edf1ed}
+.ticks span{align-content:center;font-size:12px}
+.track{position:relative;background:#fcfdfc}
+.bands,.todayLine{position:absolute;inset:0;pointer-events:none}
+.todayLine{right:auto;border-left:2px dashed #ca8444}
+.todayKey{color:#985319;border-left:2px dashed #ca8444;padding-left:7px}
+.duration,.finishPin{position:absolute;top:calc(50% - 13px);height:26px;min-width:7px;border-radius:7px;background:#a4c6b6;color:white;touch-action:pan-y;cursor:grab}
+.duration{overflow:hidden}
+.met .duration{background:var(--teal)}
+.current .duration{background:#df9e4b}
+.duration:hover{filter:brightness(.92);color:white}
+.duration:active{cursor:grabbing}
+.duration.point,.finishPin{width:24px!important;margin-left:-12px;border-radius:12px}
+.finishPin{background:var(--ink);display:grid;place-items:center;cursor:default}
+.unscheduled h3{margin:18px 0 10px;font-size:16px}
+.unscheduled button{margin:0 8px 8px 0;max-width:100%;overflow-wrap:anywhere}
+.typeChoice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.typeChoice label{position:relative}
+.typeChoice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.typeChoice span{display:grid;justify-items:center;align-content:center;gap:6px;min-height:72px;border:1px solid #d9e3db;border-radius:10px;color:#52675b}
+.typeChoice input:checked+span{background:#eaf5ed;color:var(--teal);border-color:var(--teal)}
+.typeChoice input:focus-visible+span{outline:2px solid #b66a12}
+.typeChoice input:disabled{cursor:default}
+.typeChoice input:disabled+span{opacity:.5}
+#typeHint,#qty,#metrics>label{margin-top:10px}
+#qty #unit{margin-top:5px}
+#typeHint,#taskHint,#stepHint{font-size:13px}
+@media(max-width:840px){.goalColumns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+ .goalHero .welcome{width:100%}
+ .goalHero .eyebrow{letter-spacing:.7px;font-size:11px}
+ .goalTop>.line{gap:8px}
+ .stop{gap:10px;padding-bottom:22px}
+ .stageTitle{font-size:15px}
+ .order{flex-direction:column}
+ .viewSwitch button{gap:5px;padding:8px;font-size:12px}
+ .planTools .link{font-size:13px}
+ .typeChoice span{font-size:12px}
+ .gRow{grid-template-columns:150px minmax(0,1fr)}
+ .gLabel,.gTop b{position:sticky;left:0;background:white;z-index:1;box-shadow:1px 0 var(--line)}
+ .gTop b{background:#f5f8f4}
+ .roadPanel .line .primary{font-size:12px}
+ .pair input[type=date]{padding:7px 3px}
+}
 </style>
 </head>
 <body>
@@ -327,7 +424,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
-const icons={"Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","Target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","ChartNoAxesColumn":"<path d=\"M5 21v-6\"/><path d=\"M12 21V3\"/><path d=\"M19 21V9\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","Gift":"<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CodeXml":"<path d=\"m18 16 4-4-4-4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"m14.5 4-5 16\"/>","Dumbbell":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","Music":"<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","Leaf":"<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>","Briefcase":"<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","Coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","Flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Medal":"<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\"/><path d=\"M11 12 5.12 2.2\"/><path d=\"m13 12 5.88-9.8\"/><path d=\"M8 7h8\"/><circle cx=\"12\" cy=\"17\" r=\"5\"/><path d=\"M12 18v-2h-.5\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","Mountain":"<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>","Bike":"<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>","Brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5\"/><path d=\"M17.997 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.464\"/><path d=\"M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.464\"/><path d=\"M6.003 5.125a4 4 0 0 0-2.526 5.77\"/>","Palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Smile":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\"/><line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","FolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","Flower2":"<path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M12 10v12\"/><path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z\"/><path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z\"/>","Star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","GraduationCap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","CircleEllipsis":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M17 12h.01\"/><path d=\"M12 12h.01\"/><path d=\"M7 12h.01\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>"};
+const icons={"Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","Target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","ChartNoAxesColumn":"<path d=\"M5 21v-6\"/><path d=\"M12 21V3\"/><path d=\"M19 21V9\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","Gift":"<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CodeXml":"<path d=\"m18 16 4-4-4-4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"m14.5 4-5 16\"/>","Dumbbell":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","Music":"<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","Leaf":"<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>","Briefcase":"<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","Coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","Flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Medal":"<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\"/><path d=\"M11 12 5.12 2.2\"/><path d=\"m13 12 5.88-9.8\"/><path d=\"M8 7h8\"/><circle cx=\"12\" cy=\"17\" r=\"5\"/><path d=\"M12 18v-2h-.5\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","Mountain":"<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>","Bike":"<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>","Brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5\"/><path d=\"M17.997 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.464\"/><path d=\"M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.464\"/><path d=\"M6.003 5.125a4 4 0 0 0-2.526 5.77\"/>","Palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Smile":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\"/><line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","FolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","Flower2":"<path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M12 10v12\"/><path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z\"/><path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z\"/>","Star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","GraduationCap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","CircleEllipsis":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M17 12h.01\"/><path d=\"M12 12h.01\"/><path d=\"M7 12h.01\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","ArrowUp":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","ArrowDown":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","ListOrdered":"<path d=\"M11 5h10\"/><path d=\"M11 12h10\"/><path d=\"M11 19h10\"/><path d=\"M4 4h1v5\"/><path d=\"M4 9h2\"/><path d=\"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02\"/>","ChartGantt":"<path d=\"M10 6h8\"/><path d=\"M12 16h6\"/><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M8 11h7\"/>"};
 
 'use strict';
 const $=q=>document.querySelector(q),modal=$('dialog'),app=$('#app');
@@ -339,7 +436,7 @@ const names=()=>({Today:L('Today','Oggi'),Areas:L('Life areas','Aree'),Goals:L('
 const pages={Today:'Sun',Areas:'FolderOpen',Goals:'Target',Habits:'Leaf',Progress:'ChartNoAxesColumn',Rewards:'Gift'};
 const art=['Mountain','GraduationCap','Dumbbell','BookOpen','Heart','Briefcase','Wallet','Leaf','Music','Palette','Bike','Smile'];
 const colors=[0,2,4,1,6,2,5,0,3,4,7,1];
-const empty=()=>({version:2,areas:[],goals:[],tasks:[],logs:[],claimed:[],moments:[],events:[],name:''});
+const empty=()=>({version:3,areas:[],goals:[],tasks:[],logs:[],claimed:[],moments:[],events:[],name:''});
 const key='upgrade-your-life.v2';
 let db=empty(),page='Today',range=7,areaId='',goalId='',unsaved=false,toastTimer,damaged=false;
 
@@ -382,7 +479,7 @@ function dialog(title,html,submit,handler,extra=''){
  const form=modal.querySelector('form');
  form.onsubmit=e=>{
   e.preventDefault();
-  for(const input of form.querySelectorAll('input[required]'))if(!input.value.trim()){input.focus();return $('#error').textContent=L('Enter a value.','Inserisci un valore.')}
+  for(const input of form.querySelectorAll('input[required]:enabled'))if(!input.value.trim()){input.focus();return $('#error').textContent=L('Enter a value.','Inserisci un valore.')}
   if(handler)handler(Object.fromEntries(new FormData(form)))
  };
  if(!modal.open)modal.showModal();
@@ -392,7 +489,7 @@ const field=(label,name,value='',attrs='required')=>`<label>${label}<input name=
 const numeric='type="number" step="0.01" min="0.01" max="999999999"';
 const select=(label,name,opts,value)=>`<label>${label}<select name="${name}">${opts.map(([k,v])=>`<option value="${esc(k)}" ${k===value?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`;
 function change(msg){
- const valid=new Set(rewards().filter(r=>r.value>=r.at).map(r=>r.id));
+ const valid=new Set(rewards().filter(r=>r.unlocked).map(r=>r.id));
  db.claimed=db.claimed.filter(id=>valid.has(id));
  save();modal.close();render();if(msg)notify(msg)
 }
@@ -404,25 +501,93 @@ let today=date();
 const week=()=>L(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],['Dom','Lun','Mar','Mer','Gio','Ven','Sab']);
 const schedule=days=>days.length===7?L('Every day','Ogni giorno'):days.map(i=>week()[i]).join(' · ');
 const done=t=>db.logs.find(l=>l.task===t.id&&l.day===today);
-const active=()=>goalList().filter(g=>total(g)<g.target);
+
+let layout='road', arranging=false;
+const types=()=>({project:L('Milestones','Tappe'),numeric:L('Numerical','Numerico'),hybrid:L('Hybrid','Misto')});
+const kind=g=>g.kind||'numeric';
+const measured=g=>kind(g)!=='project';
+const steps=g=>g.rewards.filter(r=>!r.final);
+const loggedStep=(g,r)=>db.logs.find(l=>l.goal===g.id&&l.milestone===r.id);
+const stepReached=(g,r)=>r.manual?!!loggedStep(g,r):total(g)>=r.at;
+const nextStep=g=>steps(g).find(r=>!stepReached(g,r));
+const markLabel=(g,r)=>r.name?esc(r.name):amount(g,r.at);
+function finished(g){
+ if(g.days)return false;
+ const list=steps(g);
+ return (measured(g)?total(g)>=g.target:list.length>0)&&list.every(r=>stepReached(g,r))
+}
+const active=()=>goalList().filter(g=>!finished(g));
 const amount=(g,n)=>num(n)+' '+esc(g.unit);
 const areaOf=g=>db.areas.find(a=>g.area===a.title);
 const byId=(arr,id)=>arr.find(x=>x.id===id);
 const currentArea=()=>byId(db.areas,areaId);
 const badge=a=>`<span class="badge a${colors[art.indexOf(a.icon)]}">${icon(a.icon,22)}</span>`;
-const rewards=()=>goalList().flatMap(g=>g.rewards.filter(r=>r.title).map(r=>({...r,g,value:total(g),claimed:db.claimed.includes(r.id)})));
-const steps=g=>g.rewards.filter(r=>r.at<g.target).sort((a,b)=>a.at-b.at);
-const stepName=(g,r)=>r.name||amount(g,r.at);
-const progress=g=>`<div class="line"><span>${num(total(g))} / ${amount(g,g.target)}</span><b>${pct(total(g),g.target)}%</b></div>${meter(total(g),g.target)}`;
+const rewards=()=>goalList().flatMap(g=>g.rewards.filter(r=>r.title).sort((a,b)=>Number(!!a.final)-Number(!!b.final)).map(r=>({...r,g,unlocked:r.final?finished(g):stepReached(g,r),claimed:db.claimed.includes(r.id)})));
+function progress(g){
+ const marks=steps(g).filter(r=>r.manual),n=marks.filter(r=>stepReached(g,r)).length;
+ const bar=(val,max,label)=>`<div class="line"><span>${label}</span><b>${max?pct(val,max):0}%</b></div>${meter(val,max||1)}`;
+ const counts=measured(g)?bar(total(g),g.target,num(total(g))+' / '+amount(g,g.target)):'';
+ const manual=marks.length||!measured(g)?bar(n,marks.length,`${n} / ${marks.length} ${L('milestones','tappe')}`):'';
+ return counts+manual
+}
+function guidance(g){
+ if(finished(g))return L('Goal reached. Take a moment to reflect.','Obiettivo raggiunto. Prenditi un momento per riflettere.');
+ const next=nextStep(g);
+ if(next)return `${L('Next','Prossima tappa')} · ${markLabel(g,next)}${next.to?' · '+pretty(next.to):''}`;
+ if(!measured(g))return L('Add your first milestone to plan the journey.','Aggiungi la prima tappa per pianificare il percorso.');
+ const left=Math.round((g.target-total(g))*100)/100;
+ const days=1+(Date.parse(g.due)-Date.parse(today))/86400000;
+ if(!g.due)return `${L('Remaining','Mancano')} · ${amount(g,left)}`;
+ if(days<1)return L('The deadline has passed. Review your plan.','La scadenza è passata. Rivedi il piano.');
+ if(days===1)return L('Due today','Scade oggi')+' · '+amount(g,left);
+ const pace=amount(g,Math.ceil(left*100/days)/100);
+ return L(`${days} days left. Aim for about ${pace} per day.`,`Restano ${days} giorni. Punta a circa ${pace} al giorno.`)
+}
+function rewardCard(r){
+ const g=r.g, qty=r.final?g.target:r.at;
+ const label=r.final?L('Finish line','Traguardo finale'):markLabel(g,r);
+ return `<section class="panel prize"><div class="eyebrow">${icon('Gift',18)}${r.claimed?L('Enjoyed','Riscattato'):r.unlocked?L('Ready to enjoy','Premio disponibile'):L('Planned reward','Premio previsto')}</div>
+ <h3>${esc(r.title)}</h3><p>${esc(g.title)} · ${label}</p>
+ ${r.final?progress(g):r.manual?'':meter(total(g),qty)}
+ ${r.unlocked?btn('claim',r.claimed?L('Undo','Annulla'):L('Claim reward','Riscatta premio'),'secondary',r.id):btn('openGoal',L('View goal','Apri obiettivo')+icon('ArrowRight',15),'link',g.id)}</section>`
+}
+function complete(g,title,delta,task,mark){
+ const before=finished(g),start=total(g);
+ const entry={id:uid(),time:Date.now(),task,goal:g.id,title,amount:delta,day:today};
+ if(mark)entry.milestone=mark.id;
+ db.logs.push(entry);
+ const end=total(g),now=!before&&finished(g);
+ const reached=g.rewards.filter(r=>r.final?now:r.manual?r===mark:r.at>start&&r.at<=end);
+ change();
+ if(!g.days&&(reached.length||now)){
+  const label=now?L('Goal reached','Obiettivo raggiunto'):L('Milestone reached','Tappa raggiunta');
+  dialog(label,`<div class="celebrate">${icon('CircleCheck',42)}<h3>${esc(g.title)}</h3>${measured(g)?`<p>${amount(g,end)}</p>`:''}${reached.map(r=>`<h3>${esc(r.name)}</h3>${r.title?`<p>${icon('Gift',16)} ${esc(r.title)}</p>`:''}`).join('')}</div>`,null,null,btn('share',L('Share','Condividi'),'secondary',entry.id)+(reached.some(r=>r.title)?btn('rewards',names().Rewards,'primary'):btn('close',L('Done','Fine'),'primary')))
+ }else notify(g.days?L('Habit recorded','Abitudine registrata'):delta?L('Progress recorded','Progressi registrati'):L('Task completed','Attività completata'))
+}
+function toggleStep(g,r){
+ if(!r?.manual)return;
+ const existing=loggedStep(g,r);
+ if(existing){db.logs=db.logs.filter(l=>l!==existing);change(L('Milestone reopened','Tappa riaperta'))}
+ else complete(g,r.name,0,uid(),r)
+}
+function shiftStep(g,r,delta){
+ const list=steps(g),i=list.indexOf(r);
+ if(i<0||!list[i+delta])return;
+ [list[i],list[i+delta]]=[list[i+delta],list[i]];
+ g.rewards=list.concat(g.rewards.filter(x=>x.final));
+ change()
+}
+
+
 function tasks(){
  return db.tasks.filter(t=>{
   if(done(t))return true;
   const g=findGoal(t.goal),days=g.days||t.days;
   if(t.day>today||days&&!days.includes(weekday(today)))return false;
   if(g.days)return true;
-  if(total(g)>=g.target||(!t.repeat&&db.logs.some(l=>l.task===t.id)))return false;
+  if(finished(g)||(!t.repeat&&db.logs.some(l=>l.task===t.id)))return false;
   const stop=byId(g.rewards,t.step);
-  return !stop||total(g)<stop.at
+  return !stop||!stepReached(g,stop)
  }).sort((a,b)=>Number(!!done(a))-Number(!!done(b)))
 }
 const add=(action,label,id='',type='secondary')=>btn(action,icon('Plus',17)+label,type,id);
@@ -442,16 +607,7 @@ const panel=content=>`<section class="panel">${content}</section>`;
 const stack=(...parts)=>`<div class="stack">${parts.join('')}</div>`;
 const back=(act,label)=>btn(act,icon('ArrowLeft',16)+esc(label),'link back');
 const areaSelect=a=>select(L('Life area','Area di vita'),'area',db.areas.map(x=>[x.id,x.title]),a?.id||areaId);
-function guidance(g){
- const left=Math.round((g.target-total(g))*100)/100;
- const n=1+(Date.parse(g.due)-Date.parse(today))/86400000;
- if(left<=0)return L('Goal reached. What helped you get there?','Obiettivo raggiunto. Cosa ti ha aiutato?');
- if(!g.due)return L('Choose a task you can finish today.','Scegli un’attività che puoi completare oggi.');
- if(n<1)return L('The deadline has passed. Review your plan.','La scadenza è passata. Rivedi il tuo piano.');
- if(n===1)return L('Due today. Remaining amount','Scade oggi. Restano')+' · '+amount(g,left);
- const pace=amount(g,Math.ceil(left*100/n)/100);
- return L(`${n} days left. Aim for about ${pace} per day.`,`Restano ${n} giorni. Punta a circa ${pace} al giorno.`)
-}
+
 function hero(){
  const list=tasks(),n=list.filter(done).length,h=new Date().getHours(),first=!db.areas.length;
  const hello=L(h<12?'Good morning':h<18?'Good afternoon':'Good evening',h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera');
@@ -465,18 +621,18 @@ function hero(){
 function welcome(){
  const items=[
  ['Target',L('Set a clear goal','Definisci un obiettivo'),L('Write down what you want, how you’ll measure it and why it matters.','Scrivi cosa vuoi ottenere, come misurerai i progressi e perché è importante.')],
- ['Flag',L('Plan your milestones','Pianifica le tappe'),L('Break the goal into measurable steps. Choose a small task for today.','Dividi l’obiettivo in tappe misurabili. Scegli una piccola attività per oggi.')],
+ ['Flag',L('Plan your milestones','Pianifica le tappe'),L('Set dates for your milestones. Keep daily tasks separate from the results you achieve.','Stabilisci le date delle tappe. Tieni separate le attività quotidiane dai risultati raggiunti.')],
  ['Heart',L('Recognize your progress','Riconosci i progressi'),L('Choose rewards in advance and record the moments when others notice your effort.','Scegli i premi in anticipo e annota quando gli altri notano il tuo impegno.')]
  ];
  return hero()+`<div class="grid guide">${items.map(([ic,h,p],i)=>panel(`<span class="badge a${i}">${icon(ic,22)}</span><h3>${h}</h3><p>${p}</p>`)).join('')}</div>`
 }
-function taskRows(list){
+function taskRows(list,local=false){
  return list.map(t=>{
   const g=findGoal(t.goal),checked=done(t),r=byId(g.rewards,t.step);
-  const sub=g.days?L('Habit','Abitudine')+' · '+esc(g.why||g.area):esc(g.title)+(r?' · '+esc(r.name||num(r.at)):'');
+  const sub=g.days?L('Habit','Abitudine')+' · '+esc(g.why||g.area):(local?(t.repeat?schedule(t.days||[0,1,2,3,4,5,6]):L('Once','Una volta')):esc(g.title))+(r?' · '+markLabel(g,r):'');
   return `<div class="row ${checked?'checked':''}">${btn('toggle',`<span>${checked?icon('Check',16):''}</span>`,'check',t.id,L(checked?'Undo ':'Complete ',checked?'Annulla ':'Completa ')+t.title)}
-  ${badge(areaOf(g))}${btn(g.days?'habit':'task',`<strong>${esc(t.title)}</strong><small>${sub}</small>`,'left grow',g.days?g.id:t.id)}
-  <span class="quantity">${g.days?esc(g.area):amount(g,t.amount)}</span>${edit(g.days?'habit':'task',g.days?g.id:t.id)}</div>`
+  ${local?'':badge(areaOf(g))}${btn(g.days?'habit':'task',`<strong>${esc(t.title)}</strong><small>${sub}</small>`,'left grow',g.days?g.id:t.id)}
+  <span class="quantity">${g.days?esc(g.area):t.amount?amount(g,t.amount):''}</span>${edit(g.days?'habit':'task',g.days?g.id:t.id)}</div>`
  }).join('')
 }
 function moments(a){
@@ -489,7 +645,7 @@ function moments(a){
  }).join(''))
 }
 function goalCards(goals){
- return `<div class="grid">${goals.map(g=>btn('openGoal',`<div class="line">${badge(areaOf(g))}<small>${esc(g.area)}</small></div><h3>${esc(g.title)}</h3>${progress(g)}<small>${total(g)>=g.target?L('Goal achieved','Obiettivo raggiunto'):g.due?pretty(g.due):L('View goal','Apri obiettivo')} ${icon('ChevronRight',15)}</small>`,'panel left goal',g.id)).join('')}</div>`
+ return `<div class="grid">${goals.map(g=>btn('openGoal',`<div class="line">${badge(areaOf(g))}<small>${esc(g.area)}</small></div><h3>${esc(g.title)}</h3>${progress(g)}<small>${finished(g)?L('Goal achieved','Obiettivo raggiunto'):g.due?pretty(g.due):L('View goal','Apri obiettivo')} ${icon('ChevronRight',15)}</small>`,'panel left goal',g.id)).join('')}</div>`
 }
 function areaCards(){
  return `<div class="grid">${db.areas.map(a=>{
@@ -514,35 +670,165 @@ function areaScreen(a){
 function timeline(list){
  return list.map(l=>{
   const g=findGoal(l.goal),a=g?areaOf(g):areaOf(l);
-  return `<div class="row">${g?badge(a):`<span class="badge a1">${icon('Heart')}</span>`}<div class="grow"><strong>${esc(l.title)}</strong><small>${pretty(l.day)} · ${esc(a.title)}${g&&!g.days?' · +'+amount(g,l.amount):''}</small></div>${btn('share',icon('Share2',17),'quiet',l.id,L('Share','Condividi'))}${btn('undo',icon('RotateCcw',17),'quiet',l.id,L('Undo','Annulla registrazione'))}</div>`
+  return `<div class="row">${g?badge(a):`<span class="badge a1">${icon('Heart')}</span>`}<div class="grow"><strong>${esc(l.title)}</strong><small>${pretty(l.day)} · ${esc(a.title)}${l.milestone?' · '+L('Milestone','Tappa'):g&&!g.days&&l.amount?' · +'+amount(g,l.amount):''}</small></div>${btn('share',icon('Share2',17),'quiet',l.id,L('Share','Condividi'))}${btn('undo',icon('RotateCcw',17),'quiet',l.id,L('Undo','Annulla registrazione'))}</div>`
  }).join('')
 }
-function goalScreen(g){
- const value=total(g),list=steps(g),final=g.rewards.find(r=>r.at===g.target);
- const planned=db.tasks.filter(t=>t.goal===g.id&&(t.repeat||!db.logs.some(l=>l.task===t.id))&&!done(t)&&!tasks().includes(t)&&(!t.step||byId(g.rewards,t.step)?.at>value));
- const parts=list.map(r=>`<div class="row"><span class="badge ${value>=r.at?'':'a1'}">${icon(value>=r.at?'CircleCheck':'Flag')}</span><div class="grow"><strong>${r.name?esc(r.name):amount(g,r.at)}</strong><small>${r.name?amount(g,r.at)+' · ':''}${value>=r.at?L('Reached','Raggiunta'):L('Remaining','Mancano')+' '+amount(g,r.at-value)}</small>${r.title?`<small>${icon('Gift',15)} ${esc(r.title)}</small>`:''}</div>${edit('step',r.id)}</div>`).join('');
- return back(areaId?'backArea':'goals',currentArea()?.title||names().Goals)+header(esc(g.title),edit('goal',g.id))+
- stack(panel(stack(`<div class="eyebrow">${icon('Target')}${esc(g.area)}${g.due?' · '+pretty(g.due):''}</div>`,g.why?`<p>${esc(g.why)}</p>`:'',`<div>${progress(g)}</div>`,`<p class="guidance">${guidance(g)}</p>`,final?`<p>${icon('Gift',17)} ${esc(final.title)}</p>`:'',value<g.target?btn('log',L('Log progress','Registra progressi'),'secondary',g.id):'')),
- `<div class="columns">`+panel(heading(L('Milestones','Tappe'),add('step',L('Add milestone','Aggiungi tappa')))+(parts||`<p class="hint">${L('Give each step a name and choose the amount that marks it complete.','Dai un nome a ogni tappa e scegli il valore da raggiungere.')}</p>`))+
- panel(heading(L('Daily tasks','Attività quotidiane'),value<g.target?createTask(g.id):'')+(taskRows(tasks().filter(t=>t.goal===g.id))||`<p class="hint">${L('No tasks today.','Nessuna attività oggi.')}</p>`)+planned.map(t=>btn('task',esc(t.title)+' · '+schedule(t.days||[0,1,2,3,4,5,6]),'link',t.id)).join(''))+`</div>`,
- entries(g).length?panel(heading(L('Recent activity','Attività recenti'))+timeline(entries(g).slice(-5).reverse())):'')
+
+const dayNumber=d=>Math.round(Date.parse(d)/86400000);
+const asDate=n=>new Date(n*86400000).toISOString().slice(0,10);
+function period(r){
+ if(r.from&&r.to&&r.from!==r.to)return pretty(r.from)+' – '+pretty(r.to);
+ if(r.to)return L('Due ','Scadenza ')+pretty(r.to);
+ if(r.from)return L('Starts ','Inizio ')+pretty(r.from);
+ return L('No dates','Senza date')
 }
+function milestoneState(g,r,focus){
+ const yes=stepReached(g,r);
+ return yes?'met':r===focus?'current':'future'
+}
+function milestoneStatus(g,r,focus){
+ if(stepReached(g,r))return L('Done','Fatto');
+ if(r.to&&r.to<today)return L('Overdue','In ritardo');
+ return r===focus?L('Next','Prossima'):L('Planned','In programma')
+}
+function roadView(g,list){
+ const next=nextStep(g),achieved=finished(g);
+ const nodes=list.map((r,i)=>{
+  const state=milestoneState(g,r,next),yes=state==='met';
+  const label=markLabel(g,r);
+  const control=r.manual?btn('mark',yes?icon('Check',18):i+1,'node',r.id,L(yes?'Reopen ':'Complete ',yes?'Riapri ':'Completa ')+r.name):
+    `<span class="node">${icon(yes?'Check':'ChartNoAxesColumn',17)}</span>`;
+  const tools=arranging?
+   `<div class="order">${i?btn('earlier',icon('ArrowUp',18),'quiet',r.id,L('Move up','Sposta su')):''}${i<list.length-1?btn('later',icon('ArrowDown',18),'quiet',r.id,L('Move down','Sposta giù')):''}</div>`:edit('step',r.id);
+  const logged=r.manual&&loggedStep(g,r);
+  return `<li class="stop ${state}">${control}<div class="grow">
+   <div class="stageTitle"><strong>${label}</strong><span class="state ${!yes&&r.to&&r.to<today?'delayed':''}">${milestoneStatus(g,r,next)}</span></div>
+   <div class="dateLine">${icon('CalendarDays',14)}${period(r)}</div>
+   ${r.manual?(logged?`<small>${L('Completed on ','Completata il ')}${pretty(logged.day)}</small>`:''):`<small>${amount(g,r.at)}${yes?'':' · '+L('Remaining','Mancano')+' '+amount(g,r.at-total(g))}</small>`}
+   ${r.title?`<div class="giftLine">${icon('Gift',15)}${esc(r.title)}</div>`:''}</div>${tools}</li>`
+ }).join('');
+ const final=g.rewards.find(r=>r.final);
+ return `<ol class="route">${nodes}<li class="stop end ${achieved?'met':''}"><span class="node">${icon(achieved?'Check':'Flag',17)}</span>
+ <div class="grow"><div class="stageTitle"><strong>${L('Finish line','Traguardo finale')}</strong>${measured(g)?`<b>${amount(g,g.target)}</b>`:''}</div>
+ <small>${achieved?L('Goal reached','Obiettivo raggiunto'):g.due?pretty(g.due):esc(g.title)}</small>
+ ${final?`<div class="giftLine">${icon('Gift',15)}${esc(final.title)}</div>`:''}</div></li></ol>`
+}
+function planView(g,list){
+ const dated=list.filter(r=>r.from||r.to),undated=list.filter(r=>!r.from&&!r.to);
+ const focus=nextStep(g);
+ let visual='';
+ if(dated.length){
+  const starts=dated.map(r=>dayNumber(r.from||r.to)),ends=dated.map(r=>dayNumber(r.to||r.from));
+  if(g.due)ends.push(dayNumber(g.due));
+  const first=Math.min(...starts,...ends),last=Math.max(...ends);
+  const pad=Math.max(2,Math.ceil((last-first)*.04));
+  const lo=first-pad,hi=Math.max(lo+6,last+pad),span=hi-lo+1;
+  const pos=n=>100*(n-lo)/span,now=dayNumber(today);
+  const count=span<16?4:6;
+  const ticks=Array.from({length:count},(_,i)=>{
+   const n=Math.round(lo+span*(i+.5)/count);
+   const d=new Date(n*86400000);
+   return `<span>${d.toLocaleDateString(locale(),{timeZone:'UTC',month:'short',...(span>300?{year:'2-digit'}:{day:'numeric'})})}</span>`
+  }).join('');
+  const grid=`<div class="bands">${Array.from({length:count},()=>'<i></i>').join('')}</div>`+
+    (now>=lo&&now<=hi?`<i class="todayLine" style="left:${pos(now+.5)}%" title="${names().Today}"></i>`:'');
+  visual=`<div class="key"><span>${pretty(asDate(first))} – ${pretty(asDate(last))}</span>${now>=lo&&now<=hi?`<span class="todayKey">${names().Today}</span>`:''}</div>
+  <div class="scrollPlan" tabindex="0" role="region" aria-label="${L('Milestone calendar','Calendario delle tappe')}"><div class="gantt">
+   <div class="gRow gTop"><b>${L('Milestones','Tappe')}</b><div class="ticks">${ticks}</div></div>
+   ${dated.map((r,i)=>{
+   const range=period(r),single=starts[i]===ends[i];
+   const state=milestoneState(g,r,focus);
+   return `<div class="gRow ${state}">${btn('step',`<strong>${markLabel(g,r)}</strong><small>${range}</small>`,'gLabel',r.id)}
+    <div class="track">${grid}<button type="button" class="duration ${single?'point':''}" data-act="step" data-id="${r.id}" data-span="${span}" style="left:${pos(starts[i]+(single?.5:0))}%;width:${100*(ends[i]-starts[i]+1)/span}%" title="${esc(range)}" aria-label="${esc((r.name||num(r.at))+' · '+range+' · '+milestoneStatus(g,r,focus))}">${state==='met'?icon('Check',15):''}</button></div></div>`
+   }).join('')}
+   ${g.due?`<div class="gRow"><div class="gLabel"><strong>${L('Finish line','Traguardo finale')}</strong><small>${pretty(g.due)}</small></div><div class="track">${grid}<span class="finishPin" style="left:${pos(dayNumber(g.due)+.5)}%">${icon('Flag',16)}</span></div></div>`:''}
+  </div></div>
+  <p class="hint">${L('Drag a bar to shift its dates, or select a milestone to edit the range.','Trascina una barra per spostare le date oppure seleziona una tappa per modificare l’intervallo.')}</p>`
+ }
+ return visual+(undated.length?`<div class="unscheduled"><h3>${L('Not scheduled','Da pianificare')}</h3>${undated.map(r=>btn('step',markLabel(g,r)+icon('CalendarDays',16),'secondary',r.id)).join('')}</div>`:'')
+}
+function moveDates(r,n){
+ const dates={};
+ for(const k of ['from','to'])if(r[k]){
+  const shifted=dayNumber(r[k])+n;
+  if(!Number.isFinite(shifted)||shifted<dayNumber('0001-01-01')||shifted>dayNumber('9999-12-31'))return false;
+  dates[k]=asDate(shifted)
+ }
+ Object.assign(r,dates);return true
+}
+let skipClick=null;
+document.addEventListener('pointerdown',e=>{
+ const bar=e.target.closest('.duration');if(!bar||e.button!==0||!e.isPrimary)return;
+ const r=byId(findGoal(goalId).rewards,bar.dataset.id);
+ const scale=+bar.dataset.span/bar.parentElement.clientWidth;
+ const caption=bar.closest('.gRow').querySelector('.gLabel small'),original=caption.textContent;
+ const scroll=bar.closest('.scrollPlan');
+ let dx=0,days=0;
+ bar.setPointerCapture(e.pointerId);
+ bar.onpointermove=ev=>{
+  dx=ev.clientX-e.clientX;days=Math.round(dx*scale);
+  const preview={...r};
+  bar.style.transform=Math.abs(dx)>5?`translateX(${dx}px)`:'';
+  caption.textContent=Math.abs(dx)>5&&moveDates(preview,days)?period(preview):original
+ };
+ bar.onpointercancel=bar.onlostpointercapture=()=>{bar.style.transform='';caption.textContent=original;bar.onpointermove=null};
+ bar.onpointerup=()=>{
+  bar.onpointermove=null;bar.style.transform='';
+  if(Math.abs(dx)<=5||!days)return;
+  skipClick=bar;
+  setTimeout(()=>{if(skipClick===bar)skipClick=null},350);
+  if(moveDates(r,days)){
+   const x=scroll.scrollLeft;
+   change(period(r));
+   $('.scrollPlan').scrollLeft=x
+  }
+ }
+});
+function roadmap(g){
+ const list=steps(g),isRoad=layout==='road';
+ const toggle=`<div class="viewSwitch">${btn('road',icon('ListOrdered',16)+L('Roadmap','Percorso'),isRoad?'selected':'')}${btn('plan',icon('ChartGantt',16)+L('Timeline','Calendario'),!isRoad?'selected':'')}</div>`;
+ const tools=`<div class="planTools">${toggle}${isRoad&&list.length>1?btn('order',arranging?L('Done','Fine'):L('Reorder','Riordina'),'link'):''}</div>`;
+ const intro=isRoad&&list.some(r=>r.manual)?`<p class="hint">${L('Tap a numbered circle when you reach that milestone.','Tocca un numero quando raggiungi la tappa.')}</p>`:'';
+ return `<section class="panel roadPanel">${heading(L('Milestones','Tappe'),add('step',L('Add milestone','Aggiungi tappa'),'','primary'))}
+ ${list.length?tools+intro+(isRoad?roadView(g,list):planView(g,list)):blank('Flag',L('Plan the first step','Pianifica la prima tappa'),L('Name a milestone, choose its dates and set an optional reward.','Dai un nome alla tappa, scegli le date e un eventuale premio.'))}</section>`
+}
+function goalTasks(g){
+ const list=tasks().filter(t=>t.goal===g.id);
+ const scheduled=db.tasks.filter(t=>t.goal===g.id&&!list.includes(t)&&(t.repeat||!db.logs.some(l=>l.task===t.id)));
+ return `<section class="panel daily">${heading(L('Daily tasks','Attività quotidiane'),finished(g)?'':createTask(g.id))}
+ ${list.length?`<div class="taskDate">${pretty(today,true)} · ${list.filter(done).length}/${list.length}</div>`+taskRows(list,true):
+ `<p class="hint">${finished(g)?L('Goal reached.','Obiettivo raggiunto.'):L('No tasks today. Choose a small action to move forward.','Nessuna attività oggi. Scegli una piccola azione per fare progressi.')}</p>`}
+ ${scheduled.length?`<details><summary>${L('Other tasks','Altre attività')} · ${scheduled.length}</summary>${scheduled.map(t=>btn('task',esc(t.title)+' · '+(t.repeat?schedule(t.days||[0,1,2,3,4,5,6]):L('Once','Una volta')),'link',t.id)).join('')}</details>`:''}</section>`
+}
+function goalScreen(g){
+ const next=nextStep(g),history=entries(g).slice(-5).reverse(),final=g.rewards.find(r=>r.final);
+ const banner=`<div class="goalTop"><div class="line"><div>${back(areaId?'backArea':'goals',currentArea()?.title||names().Goals)}</div>${btn('goal',icon('Pencil',16)+L('Edit goal','Modifica obiettivo'),'secondary',g.id)}</div>
+ <section class="hero goalHero"><div id="hills"></div><div class="welcome">
+ <div class="eyebrow">${icon(areaOf(g).icon,17)}${esc(g.area)} · ${types()[kind(g)]}${g.due?' · '+pretty(g.due):''}</div>
+ <h1>${esc(g.title)}</h1>${g.why?`<p>${esc(g.why)}</p>`:''}
+ <div class="summaryMeters">${progress(g)}</div>
+ ${measured(g)?btn('log',icon('Plus',16)+L('Log progress','Registra progressi'),'primary',g.id):''}</div></section></div>`;
+ const nextCard=next||final||measured(g)?`<section class="panel advice"><div class="eyebrow">${icon('Target',17)}${finished(g)?L('Goal reached','Obiettivo raggiunto'):L('Focus','In primo piano')}</div>
+ <h3>${next?markLabel(g,next):finished(g)?esc(g.title):guidance(g)}</h3>
+ ${next?`<p>${period(next)}</p>`:''}
+ ${next?.title||final?`<div class="giftLine">${icon('Gift',16)}${esc(next?.title||final.title)}${!next?.title?' · '+L('Final reward','Premio finale'):''}</div>`:''}</section>`:'';
+ const side=stack(goalTasks(g),nextCard);
+ const main=layout==='plan'?stack(roadmap(g),`<div class="goalColumns">${goalTasks(g)}${nextCard}</div>`):`<div class="goalColumns">${roadmap(g)}${side}</div>`;
+ return banner+stack(main,history.length?panel(heading(L('Recent activity','Attività recenti'))+timeline(history)):'')
+}
+
+
 function chart(days){
  const counts=Array.from({length:days},(_,i)=>{const day=date(i-days+1);return {day,n:db.logs.filter(l=>l.day===day).length}});
  const max=Math.max(1,...counts.map(c=>c.n));
  return `<section class="panel chart">${heading(L(`Last ${days} days`,`Ultimi ${days} giorni`),page==='Today'?link('Progress',names().Progress):btn('range',days===7?L('30 days','30 giorni'):L('7 days','7 giorni'),'link'))}
  <p>${L('Completed','Completamenti')} · ${counts.reduce((n,c)=>n+c.n,0)}</p><div class="bars">${counts.map(({day,n},i)=>`<div title="${pretty(day)} · ${n}" aria-label="${pretty(day)} · ${n}"><div class="stick" style="height:${n/max*100}%"></div><small>${days===7?week()[weekday(day)]:i%5===0?Number(day.slice(-2)):''}</small></div>`).join('')}</div></section>`
 }
-function rewardCard(r){
- const unlocked=r.value>=r.at;
- return `<section class="panel prize"><div class="eyebrow">${icon('Gift',18)}${r.claimed?L('Enjoyed','Riscattato'):unlocked?L('Ready to enjoy','Premio disponibile'):L('Planned reward','Premio previsto')}</div>
- <h3>${esc(r.title)}</h3><p>${esc(r.g.title)} · ${amount(r.g,r.at)}</p>${meter(r.value,r.at)}
- ${unlocked?btn('claim',r.claimed?L('Undo','Annulla'):L('Claim reward','Riscatta premio'),'secondary',r.id):btn('openGoal',L('View goal','Apri obiettivo')+icon('ArrowRight',15),'link',r.g.id)}</section>`
-}
+
 function todayScreen(){
  if(!db.areas.length)return welcome();
  const list=tasks(),g=active().sort((a,b)=>(a.due||'z').localeCompare(b.due||'z'))[0];
- const r=rewards().filter(r=>!r.claimed).sort((a,b)=>b.value/b.at-a.value/a.at)[0];
+ const r=rewards().filter(r=>!r.claimed).sort((a,b)=>Number(b.unlocked)-Number(a.unlocked))[0];
  const events=db.events.filter(e=>e.day===today);
  const guide=g?`<section class="panel advice"><div class="eyebrow">${icon('Target')} ${L('Next step','Prossimo passo')}</div><h3>${esc(g.title)}</h3><p>${guidance(g)}</p>${btn('openGoal',L('View goal','Apri obiettivo')+icon('ArrowRight',16),'link',g.id)}</section>`:'';
  return hero()+`<div class="columns">${stack(panel(heading(L('Today’s tasks','Attività di oggi'),g?createTask(''):'')+(list.length?taskRows(list):blank('Sun',L('Plan your day','Organizza la giornata'),L('Pick one thing you can finish today.','Scegli qualcosa che puoi completare oggi.'),`<div class="choices">${g?'':createGoal()}${createHabit()}</div>`))),moments(),events.length?panel(heading(L('Recorded today','Registrati oggi'))+timeline(events.slice().reverse())):'')}
@@ -554,7 +840,7 @@ function content(){
  if(page==='Areas'&&currentArea())return areaScreen(currentArea());
  if(!db.areas.length)return header(names()[page])+blank('Mountain',L('Start with a life area','Inizia da un’area di vita'),L('Choose what you want to work on.','Scegli su cosa vuoi lavorare.'),createArea());
  if(page==='Areas')return header(names().Areas,createArea())+areaCards();
- if(page==='Goals')return header(names().Goals,createGoal())+(goalList().length?goalCards(goalList()):blank('Target',L('What do you want to achieve?','Cosa vuoi raggiungere?'),L('Set a target before choosing your milestones.','Fissa un obiettivo prima di scegliere le tappe.')));
+ if(page==='Goals')return header(names().Goals,createGoal())+(goalList().length?goalCards(goalList()):blank('Target',L('What do you want to achieve?','Cosa vuoi raggiungere?'),L('Choose milestones, a numerical target, or both.','Scegli le tappe, un valore numerico o entrambi.')));
  if(page==='Habits')return header(names().Habits,createHabit())+(habitList().length?habitCards(habitList()):blank('Leaf',L('Choose a routine','Scegli una routine'),L('Pick the days when you want to practice it.','Scegli i giorni in cui vuoi praticarla.')));
  if(page==='Rewards')return header(names().Rewards,link('Goals',names().Goals))+(rewards().length?`<div class="grid">${rewards().map(rewardCard).join('')}</div>`:blank('Gift',L('Choose a reward in advance','Scegli un premio in anticipo'),L('Add a reward to a goal or one of its milestones.','Aggiungi un premio a un obiettivo o a una delle sue tappe.')));
  const all=[...db.logs,...db.events].sort((a,b)=>a.day.localeCompare(b.day)||(a.time||0)-(b.time||0)).reverse();
@@ -570,7 +856,7 @@ function render(){
  if($('#hills'))landscape()
 }
 function navigate(p,a='',g=''){
- modal.close();page=p;areaId=a;goalId=g;render();window.scrollTo(0,0)
+ layout='road';arranging=false;modal.close();page=p;areaId=a;goalId=g;render();window.scrollTo(0,0)
 }
 function areaForm(a){
  const labels=L(['Mountain','Education','Fitness','Reading','Heart','Work','Money','Nature','Music','Art','Cycling','Smile'],['Montagna','Istruzione','Fitness','Lettura','Cuore','Lavoro','Denaro','Natura','Musica','Arte','Ciclismo','Sorriso']);
@@ -585,35 +871,110 @@ function areaForm(a){
  },a?del('removeArea',a.id):'')
 }
 const error=msg=>$('#error').textContent=msg;
+
 function goalForm(g){
- const final=g?.rewards.find(r=>r.at===g.target);
+ const final=g?.rewards.find(r=>r.final),selected=g?kind(g):'project';
+ const help={
+  project:L('Check off each milestone yourself.','Spunta personalmente ogni tappa.'),
+  numeric:L('Track a total and unlock milestones by amount.','Registra un totale e raggiungi le tappe per quantità.'),
+  hybrid:L('Reach a number and check off milestones.','Raggiungi un valore e spunta le tappe.')
+ };
+ const options=Object.keys(help).map((id,i)=>{
+  const disabled=g&&id!==selected&&((id==='project'&&measured(g))||(id==='numeric'&&steps(g).some(r=>r.manual)));
+  return `<label><input type="radio" name="kind" value="${id}" ${id===selected?'checked':''} ${disabled?'disabled':''}><span>${icon(['Flag','ChartNoAxesColumn','Target'][i],19)}${types()[id]}</span></label>`
+ }).join('');
+ const fields=`<fieldset class="typeBox"><legend>${L('Track by','Tipo di obiettivo')}</legend><div class="typeChoice">${options}</div><p id="typeHint"></p></fieldset>`;
  dialog(g?L('Edit goal','Modifica obiettivo'):L('New goal','Nuovo obiettivo'),
- areaSelect(g&&areaOf(g))+field(L('What will you achieve?','Cosa vuoi raggiungere?'),'title',g?.title)+field(L('Why does it matter?','Perché è importante?'),'why',g?.why,'')+
- `<div class="pair">${field(L('Target','Valore da raggiungere'),'target',g?.target,numeric+' required')}${field(L('Unit of measure','Unità di misura'),'unit',g?.unit)}</div>`+
- `<div class="pair">${field(L('Starting value','Valore iniziale'),'start',g?.start||0,'type="number" min="0" step=".01" max="999999999" required')}${field(L('Due date (optional)','Scadenza (facoltativa)'),'due',g?.due,'type="date"')}</div>`+
- field(L('Final reward (optional)','Premio finale (facoltativo)'),'reward',final?.title,'')+
- `<p>${L('After saving, add milestones and decide which tasks to do each day.','Dopo il salvataggio, aggiungi le tappe e decidi quali attività svolgere ogni giorno.')}</p>`,g?saveLabel():L('Create goal','Crea obiettivo'),f=>{
- const target=+f.target,start=+f.start,marks=g?steps(g):[];
- if(start>target||marks.some(r=>r.at>=target))return error(L('Choose a target above all milestones and at least equal to the starting value.','Il valore finale deve superare tutte le tappe ed essere almeno pari al valore iniziale.'));
- const item=g||{id:uid()};
- if(f.reward.trim())marks.push({id:final?.title===f.reward.trim()?final.id:uid(),at:target,title:f.reward.trim()});
- Object.assign(item,{area:byId(db.areas,f.area).title,title:f.title.trim(),why:f.why.trim(),unit:f.unit.trim(),due:f.due,start,target,rewards:marks});
- if(!g)db.goals.unshift(item);
- if(currentArea()?.title!==item.area)areaId='';
- goalId=item.id;page=areaId?'Areas':'Goals';change();window.scrollTo(0,0)
- },g?del('removeGoal',g.id):'')
+ areaSelect(g&&areaOf(g))+field(L('What will you achieve?','Cosa vuoi raggiungere?'),'title',g?.title)+fields+
+ `<fieldset id="metrics"><div class="pair">${field(L('Target','Valore finale'),'target',g?.target,numeric+' required')}${field(L('Unit of measure','Unità di misura'),'unit',g?.unit)}</div>`+
+ field(L('Starting value','Valore iniziale'),'start',g?.start||0,'type="number" min="0" step=".01" max="999999999" required')+'</fieldset>'+
+ field(L('Why does it matter?','Perché è importante?'),'why',g?.why,'')+
+ `<div class="pair">${field(L('Due date (optional)','Scadenza (facoltativa)'),'due',g?.due,'type="date" min="0001-01-01" max="9999-12-31"')}${field(L('Final reward (optional)','Premio finale (facoltativo)'),'reward',final?.title,'')}</div>`,
+ g?saveLabel():L('Create goal','Crea obiettivo'),f=>{
+  const marks=g?steps(g):[],project=f.kind==='project';
+  const target=project?null:+f.target,start=project?0:+f.start;
+  if(!project&&(start>target||marks.some(r=>!r.manual&&r.at>=target)))return error(L('The target must exceed all numerical milestones and cover the starting value.','Il valore finale deve superare tutte le tappe numeriche ed essere almeno pari al valore iniziale.'));
+  const item=g||{id:uid()};
+  if(f.reward.trim())marks.push({id:final?.title===f.reward.trim()?final.id:uid(),final:true,title:f.reward.trim()});
+  Object.assign(item,{kind:f.kind,area:byId(db.areas,f.area).title,title:f.title.trim(),why:f.why.trim(),unit:project?'':f.unit.trim(),due:f.due,start,target,rewards:marks});
+  if(!g){db.goals.unshift(item);layout='road';arranging=false}
+  if(currentArea()?.title!==item.area)areaId='';
+  goalId=item.id;page=areaId?'Areas':'Goals';change();window.scrollTo(0,0)
+ },g?del('removeGoal',g.id):'');
+ function syncKind(){
+  const k=$('dialog input[name=kind]:checked').value;
+  $('#metrics').hidden=$('#metrics').disabled=k==='project';
+  $('#typeHint').textContent=help[k]
+ }
+ modal.querySelectorAll('input[name=kind]').forEach(x=>x.onchange=syncKind);
+ syncKind()
 }
 function stepForm(g,r){
+ const allowChoice=kind(g)==='hybrid'&&!r;
+ const manual=r?!!r.manual:kind(g)!=='numeric';
+ const choice=allowChoice?select(L('Completion','Completamento'),'mode',[['manual',L('I’ll check it off','Spunta manuale')],['number',L('Reach a value','Raggiungi un valore')]],'manual'):'';
+ const dateFields=`<div class="pair">${field(L('Start date','Data di inizio'),'from',r?.from,'type="date" min="0001-01-01" max="9999-12-31"')}${field(L('Due date','Scadenza'),'to',r?.to,'type="date" min="0001-01-01" max="9999-12-31"')}</div>`;
  dialog(r?L('Edit milestone','Modifica tappa'):L('Add milestone','Aggiungi tappa'),
- field(L('Milestone name','Nome della tappa'),'title',r?.name)+field(L('Reached at','Valore da raggiungere')+' · '+esc(g.unit),'at',r?.at,numeric+' required')+
- field(L('Reward (optional)','Premio (facoltativo)'),'reward',r?.title,'')+`<p>${L('Tasks and progress entries count toward this milestone automatically.','Le attività e i progressi registrati contribuiscono automaticamente a questa tappa.')}</p>`,saveLabel(),f=>{
- const at=+f.at;
- if(at>=g.target||steps(g).some(v=>v!==r&&v.at===at))return error(L('Choose a unique value below the final target.','Scegli un valore unico inferiore al traguardo finale.'));
- const item=r||{id:uid()};
- if(r&&r.title!==f.reward.trim())db.claimed=db.claimed.filter(id=>id!==r.id);
- Object.assign(item,{at,name:f.title.trim(),title:f.reward.trim()});
- if(!r)g.rewards.push(item);change(saved())
- },r?del('removeStep',r.id):'')
+ field(L('Milestone name','Nome della tappa'),'title',r?.name)+choice+
+ `<fieldset id="stepAmount">${field(L('Reached at','Valore da raggiungere')+' · '+esc(g.unit),'at',r?.at,numeric+' required')}</fieldset>`+
+ dateFields+`<small>${L('Set a deadline or a date range. Overlapping milestones are welcome.','Scegli una scadenza o un intervallo. Le tappe possono sovrapporsi.')}</small>`+
+ field(L('Reward (optional)','Premio (facoltativo)'),'reward',r?.title,'')+`<p id="stepHint"></p>`,saveLabel(),f=>{
+  const hand=allowChoice?f.mode==='manual':manual,at=hand?null:+f.at;
+  if(f.from&&f.to&&f.from>f.to)return error(L('The start must be on or before the deadline.','La data di inizio non può seguire la scadenza.'));
+  if(!hand&&(at>=g.target||steps(g).some(v=>v!==r&&v.at===at)))return error(L('Choose a unique value below the final target.','Scegli un valore unico inferiore al traguardo finale.'));
+  const item=r||{id:uid()};
+  if(r&&r.title!==f.reward.trim())db.claimed=db.claimed.filter(id=>id!==r.id);
+  Object.assign(item,{manual:hand,at,from:f.from||'',to:f.to||'',name:f.title.trim(),title:f.reward.trim()});
+  if(!r){
+   const start=item.from||item.to;
+   const i=steps(g).findIndex(v=>start?(v.from||v.to||'')>start:!hand&&!v.manual&&v.at>at);
+   if(i<0)g.rewards.push(item);else g.rewards.splice(g.rewards.indexOf(steps(g)[i]),0,item)
+  }
+  change(saved())
+ },r?del('removeStep',r.id):'');
+ function syncMode(){
+  const hand=allowChoice?$('dialog select[name=mode]').value==='manual':manual;
+  $('#stepAmount').hidden=$('#stepAmount').disabled=hand;
+  $('#stepHint').textContent=hand?L('Only checking the milestone marks it complete. Daily tasks stay separate.','Solo la spunta della tappa la completa. Le attività quotidiane restano separate.'):L('This milestone is reached automatically when your total hits the chosen value.','La tappa viene raggiunta automaticamente quando il totale arriva al valore scelto.')
+ }
+ if(allowChoice)$('dialog select[name=mode]').onchange=syncMode;
+ syncMode()
+}
+function taskForm(t,g){
+ const available=goalList().filter(x=>!finished(x)||x===g);
+ dialog(t?L('Edit task','Modifica attività'):L('Add task','Aggiungi attività'),
+ select(L('Goal','Obiettivo'),'goal',available.map(v=>[v.id,v.title]),g?.id)+
+ field(L('What will you finish?','Cosa porterai a termine?'),'title',t?.title)+
+ '<div id="stepField"></div>'+
+ select(L('Schedule','Frequenza'),'repeat',[['once',L('Once, starting today','Una volta, da oggi')],['daily',L('Every day','Ogni giorno')],['pick',L('Choose weekdays','Scegli i giorni')]],t?.days?'pick':t&&!t.repeat?'once':'daily')+weekdays(t?.days)+
+ `<fieldset id="countField"><label class="inline"><input type="checkbox" name="count" ${t?.amount?'checked':''}>${L('Add to the numerical total','Aggiungi al totale numerico')}</label><div id="qty">${field(L('Amount per completion','Quantità per completamento'),'amount',t?.amount||1,numeric+' required')}<small id="unit"></small></div></fieldset><p id="taskHint"></p>`+
+ (t&&done(t)?`<p>${L('Changes apply to future completions.','Le modifiche valgono per i prossimi completamenti.')}</p>`:''),
+ saveLabel(),f=>{
+  const days=f.repeat==='pick'?picked():null;
+  if(days&&!days.length)return missingDay();
+  const item=t||{id:uid(),day:today};
+  Object.assign(item,{goal:f.goal,title:f.title.trim(),amount:measured(findGoal(f.goal))&&f.count?+f.amount:0,step:f.step||'',repeat:f.repeat!=='once',days});
+  if(!t)db.tasks.unshift(item);
+  if(goalId)goalId=f.goal;
+  if(currentArea()&&findGoal(f.goal).area!==currentArea().title){areaId='';page='Goals'}
+  change(saved())
+ },t?del('removeTask',t.id):'');
+ const goal=$('dialog select[name=goal]'),freq=$('dialog select[name=repeat]'),check=$('dialog input[name=count]');
+ function syncCount(){
+  const dest=findGoal(goal.value),mode=measured(dest)&&check.checked;
+  $('#countField').hidden=$('#countField').disabled=!measured(dest);
+  $('#qty').hidden=$('dialog input[name=amount]').disabled=!mode;
+  $('#unit').textContent=dest.unit;
+  $('#taskHint').textContent=mode?L('Each completion adds this amount to the goal.','Ogni completamento aggiunge questa quantità al totale.'):L('This task records your effort. It won’t complete a milestone.','Questa attività registra il tuo impegno. Non completa le tappe.')
+ }
+ function syncGoal(){
+  const dest=findGoal(goal.value);
+  const marks=steps(dest).filter(r=>!stepReached(dest,r)||r.id===t?.step);
+  $('#stepField').innerHTML=marks.length?select(L('Link to a milestone (optional)','Collega a una tappa (facoltativo)'),'step',[['',L('Whole goal','Intero obiettivo')],...marks.map(r=>[r.id,r.name||num(r.at)])],t?.step):'';
+  syncCount()
+ }
+ goal.onchange=syncGoal;check.onchange=syncCount;syncGoal();
+ freq.onchange=()=>$('#days').hidden=freq.value!=='pick';freq.onchange()
 }
 
 
@@ -636,47 +997,11 @@ function habitForm(g){
   change(saved())
  },g?del('removeGoal',g.id):'')
 }
-function taskForm(t,g){
- const available=goalList().filter(x=>total(x)<x.target||x===g);
- dialog(t?L('Edit task','Modifica attività'):L('Add task','Aggiungi attività'),
- select(L('Goal','Obiettivo'),'goal',available.map(v=>[v.id,v.title]),g?.id)+
- '<div id="stepField"></div>'+field(L('What will you finish?','Cosa porterai a termine?'),'title',t?.title)+
- field(L('Progress per completion','Progresso per ogni completamento'),'amount',t?.amount||1,numeric+' required')+
- '<small id="unit"></small>'+select(L('Schedule','Frequenza'),'repeat',[['once',L('Once, starting today','Una volta, da oggi')],['daily',L('Every day','Ogni giorno')],['pick',L('Choose weekdays','Scegli i giorni')]],t?.days?'pick':t&&!t.repeat?'once':'daily')+weekdays(t?.days)+
- (t&&done(t)?`<p>${L('Changes apply to future completions.','Le modifiche valgono per i prossimi completamenti.')}</p>`:''),
- saveLabel(),f=>{
-  const days=f.repeat==='pick'?picked():null;
-  if(days&&!days.length)return missingDay();
-  const item=t||{id:uid(),day:today};
-  Object.assign(item,{goal:f.goal,title:f.title.trim(),amount:+f.amount,step:f.step||'',repeat:f.repeat!=='once',days});
-  if(!t)db.tasks.unshift(item);
-  if(goalId)goalId=f.goal;
-  if(currentArea()&&findGoal(f.goal).area!==currentArea().title){areaId='';page='Goals'}
-  change(saved())
- },t?del('removeTask',t.id):'');
- const goal=$('dialog select[name=goal]'),freq=$('dialog select[name=repeat]');
- function sync(){
-  const dest=findGoal(goal.value);
-  $('#unit').textContent=dest.unit;
-  const marks=steps(dest).filter(r=>r.at>total(dest)||r.id===t?.step);
-  $('#stepField').innerHTML=marks.length?select(L('Work toward','Traguardo'),'step',[['',L('Final goal','Obiettivo finale')],...marks.map(r=>[r.id,(r.name||L('Milestone','Tappa'))+' · '+num(r.at)])],t?.step):'';
- }
- goal.onchange=sync;sync();
- freq.onchange=()=>$('#days').hidden=freq.value!=='pick';freq.onchange()
-}
+
 function logProgress(g){
  dialog(L('Log progress','Registra progressi'),field(L('Amount to add','Quantità da aggiungere')+' · '+esc(g.unit),'amount','',numeric+' required')+field(L('Note (optional)','Nota (facoltativa)'),'title','',''),saveLabel(),f=>complete(g,f.title.trim()||g.title,+f.amount,uid()))
 }
-function complete(g,title,delta,task){
- const before=total(g),entry={id:uid(),time:Date.now(),task,goal:g.id,title,amount:delta,day:today};
- db.logs.push(entry);
- const after=total(g),reached=g.rewards.filter(r=>r.at>before&&r.at<=after);
- change();
- if(!g.days&&(reached.length||after>=g.target)){
- const label=after>=g.target?L('Goal reached','Obiettivo raggiunto'):L('Milestone reached','Tappa raggiunta');
- dialog(label,`<div class="celebrate">${icon('CircleCheck',42)}<h3>${esc(g.title)}</h3><p>${amount(g,after)}</p>${reached.map(r=>`<h3>${esc(r.name)}</h3>${r.title?`<p>${icon('Gift',16)} ${esc(r.title)}</p>`:''}`).join('')}</div>`,null,null,btn('share',L('Share','Condividi'),'secondary',entry.id)+(reached.some(r=>r.title)?btn('rewards',names().Rewards,'primary'):btn('close',L('Done','Fine'),'primary')))
- }else notify(g.days?L('Habit recorded','Abitudine registrata'):L('Progress recorded','Progressi registrati'))
-}
+
 function momentForm(m){
  const label=L('Record it now','Registra subito');
  dialog(m?L('Edit personal win','Modifica successo'):L('New personal win','Nuovo successo'),areaSelect(m&&areaOf(m))+
@@ -696,7 +1021,7 @@ function record(m){
 }
 function share(v){
  const g=findGoal(v.goal);
- const message=[pretty(v.day),v.title,g&&!g.days?`${g.title} · ${num(total(g))} / ${num(g.target)} ${g.unit}`:(g?.area||v.area)].join(' — ');
+ const message=[pretty(v.day),v.title,g&&!g.days?(measured(g)?`${g.title} · ${num(total(g))} / ${num(g.target)} ${g.unit}`:g.title):(g?.area||v.area)].join(' — ');
  dialog(L('Share your progress','Condividi i progressi'),`<p>${L('Copy this note and share it with someone who supports you.','Copia questo messaggio e invialo a chi ti sostiene.')}</p><textarea rows="4" aria-label="${L('Message','Messaggio')}">${esc(message)}</textarea>`,null,null,btn('copy',L('Copy message','Copia messaggio'),'primary'))
 }
 async function copyText(){
@@ -735,7 +1060,7 @@ function parseBackup(raw){
  const str=x=>typeof x==='string'&&x.length<=500;
  const id=x=>typeof x==='string'&&/^[a-z0-9_-]{1,60}$/i.test(x);
  const pos=x=>Number.isFinite(x)&&x>0&&x<=999999999;
- const day=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x));
+ const day=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))&&asDate(dayNumber(x))===x;
  const arr=a=>Array.isArray(a)&&a.length<=100000;
  const days=a=>arr(a)&&a.length>0&&a.length<=7&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=6);
  const ok=condition=>{if(!condition)throw Error('Invalid backup')};
@@ -745,13 +1070,42 @@ function parseBackup(raw){
   data.areas=[...new Set(data.goals.map(g=>g.area))].map(title=>({id:uid(),title,icon:Object.hasOwn(old,title)?old[title]:'Mountain'}));
   data.events=[];data.moments=[];data.version=2
  }
- ok(data.version===2&&[data.areas,data.events,data.moments].every(arr));
+ if(data.version===2){
+  for(const g of data.goals){
+   if(g.days)continue;
+   g.kind='numeric';
+   g.rewards.sort((a,b)=>a.at-b.at);
+   for(const r of g.rewards)if(r.at===g.target)r.final=true
+  }
+  data.version=3
+ }
+ ok(data.version===3&&[data.areas,data.events,data.moments].every(arr));
  const groups=[data.goals,data.tasks,data.logs,data.areas,data.events,data.moments];
  for(const list of groups)ok(list.every(x=>id(x.id)&&str(x.title))&&new Set(list.map(x=>x.id)).size===list.length);
  const areas=new Set(data.areas.map(a=>a.title)),goals=new Set(data.goals.map(x=>x.id));
  ok(areas.size===data.areas.length&&data.areas.every(a=>art.includes(a.icon)&&a.title.trim()));
- ok(data.goals.every(g=>areas.has(g.area)&&str(g.why)&&str(g.unit)&&(g.days===undefined?pos(g.target):days(g.days)&&data.tasks.filter(t=>t.goal===g.id).length===1)&&(g.start===0||pos(g.start))&&(!g.due||day(g.due))&&arr(g.rewards)&&g.rewards.every(r=>id(r.id)&&pos(r.at)&&str(r.title)&&(!r.name||str(r.name)))));
- ok([...data.tasks,...data.logs].every(t=>goals.has(t.goal)&&pos(t.amount)&&day(t.day))&&data.tasks.every(t=>typeof t.repeat==='boolean'&&(!t.days||days(t.days)))&&data.logs.every(l=>id(l.task))&&data.claimed.every(id));
+ const rewardIds=new Set();
+ const uniqueMarks=new Set();
+ for(const g of data.goals){
+  ok(areas.has(g.area)&&str(g.why)&&str(g.unit)&&(g.start===0||pos(g.start))&&(!g.due||day(g.due))&&arr(g.rewards));
+  if(g.days){ok(days(g.days)&&data.tasks.filter(t=>t.goal===g.id).length===1&&!g.rewards.length);continue}
+  ok(['numeric','project','hybrid'].includes(g.kind));
+  ok(measured(g)?pos(g.target)&&g.start<=g.target:g.target===null&&g.start===0);
+  ok(g.rewards.filter(r=>r.final).length<=1);
+  for(const r of g.rewards){
+   ok(id(r.id)&&!rewardIds.has(r.id)&&str(r.title)&&(!r.name||str(r.name)));
+   rewardIds.add(r.id);
+   if(r.final){ok(!r.manual);continue}
+   ok(r.manual?g.kind!=='numeric'&&str(r.name)&&r.name.trim():measured(g)&&pos(r.at)&&r.at<g.target);
+   ok((!r.from||day(r.from))&&(!r.to||day(r.to))&&(!r.from||!r.to||r.from<=r.to))
+  }
+ }
+ ok([...data.tasks,...data.logs].every(t=>goals.has(t.goal)&&(pos(t.amount)||t.amount===0)&&day(t.day))&&data.tasks.every(t=>typeof t.repeat==='boolean'&&(!t.days||days(t.days)))&&data.logs.every(l=>id(l.task))&&data.claimed.every(id));
+ for(const l of data.logs)if(l.milestone){
+  ok(!uniqueMarks.has(l.milestone)&&l.amount===0&&byId(byId(data.goals,l.goal).rewards,l.milestone)?.manual);
+  uniqueMarks.add(l.milestone)
+ }
+
  ok([...data.events,...data.moments].every(v=>areas.has(v.area))&&data.events.every(e=>day(e.day)&&id(e.moment)));
  return data
 }
@@ -775,6 +1129,7 @@ function remove(title,message,fn){
 document.addEventListener('change',e=>{if(e.target.id==='language')language(e.target.value)});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b===skipClick)return;
  const {id,act,go}=b.dataset;
  if(go)return navigate(go);
  const g=findGoal(id),t=byId(db.tasks,id),m=byId(db.moments,id),a=byId(db.areas,id);
@@ -801,9 +1156,13 @@ document.addEventListener('click',e=>{
    remove(L('Delete this item?','Eliminare questo elemento?'),L('This also removes its tasks, milestones, rewards and history.','Verranno eliminate anche le attività, le tappe, i premi e la cronologia associati.'),()=>{
     db.goals=db.goals.filter(x=>x!==g);db.tasks=db.tasks.filter(x=>x.goal!==id);db.logs=db.logs.filter(x=>x.goal!==id);goalId=''
    });break;
+  case 'road':case 'plan':layout=act;arranging=false;render();break;
+  case 'order':arranging=!arranging;render();break;
+  case 'earlier':case 'later':shiftStep(current,r,act==='earlier'?-1:1);break;
+  case 'mark':toggleStep(current,r);break;
   case 'step':stepForm(current,r);break;
-  case 'removeStep':remove(L('Delete milestone?','Eliminare la tappa?'),L('Linked tasks will count toward the final goal.','Le attività collegate contribuiranno al traguardo finale.'),()=>{
-   current.rewards=current.rewards.filter(x=>x!==r);db.tasks.forEach(v=>{if(v.step===id)v.step=''})
+  case 'removeStep':remove(L('Delete milestone?','Eliminare la tappa?'),L('Its reward and completion will be removed. Linked tasks will stay with this goal.','Il premio e il completamento saranno rimossi. Le attività resteranno collegate all’obiettivo.'),()=>{
+   current.rewards=current.rewards.filter(x=>x!==r);db.logs=db.logs.filter(v=>v.milestone!==id);db.tasks.forEach(v=>{if(v.step===id)v.step=''})
   });break;
   case 'taskFor':taskForm(null,g||active()[0]);break;
   case 'task':taskForm(t,findGoal(t.goal));break;
