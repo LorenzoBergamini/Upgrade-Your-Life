@@ -585,7 +585,10 @@ $('#upload').onchange=async e=>{
   if(file.size>5000000)throw Error();
   const data=JSON.parse(await file.text());if(!validate(data))throw Error();
   const destination=mode;
-  confirmChange('Restore backup?',`Replace the current ${mode} space with ${data.goals.length} goals and ${data.logs.length} wins from this backup?`,'Restore',()=>{
+  const count=(n,what)=>n+' '+what+(n===1?'':'s');
+  const routines=data.goals.filter(g=>g.days).length;
+  const summary=[count(data.goals.length-routines,'goal'),count(routines,'habit'),count(data.logs.length,'completion')];
+  confirmChange('Restore backup?',`This backup contains ${summary.join(' · ')}. Replace all data in your ${mode} space?`,'Restore',()=>{
    try{
     if(mode!==destination)throw Error();
     localStorage.setItem(key+mode,JSON.stringify(data))
