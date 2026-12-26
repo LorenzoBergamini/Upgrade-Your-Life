@@ -332,6 +332,18 @@ button.gLabel:hover{background:#f7faf6}
  .roadPanel .line .primary{font-size:12px}
  .pair input[type=date]{padding:7px 3px}
 }
+.preset{display:flex;align-items:flex-start;gap:16px;background:linear-gradient(115deg,#edf5ed,#f8f6e8);border-color:#dae6da}
+.preset h3{margin:5px 0;font:normal 26px/1.2 Georgia,serif}
+.preset summary,.lesson a,dialog a{cursor:pointer;color:var(--teal);font-size:14px;font-weight:600}
+.preset details{margin-top:12px}
+.preset li{margin-top:6px}
+.lesson h3{margin:8px 0 4px}
+.lesson p{max-width:78ch;margin:9px 0 15px;line-height:1.6;color:#4b6158}
+.videoActions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.videoActions .primary{padding:10px 15px}
+dialog:has(iframe){width:min(94%,760px)}
+dialog iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:12px;background:#14251e}
+@media(max-width:600px){.preset{display:grid;grid-template-columns:1fr auto;gap:12px}.preset .grow{grid-row:2;grid-column:1/-1}.videoActions{gap:9px}.videoActions button{font-size:13px;padding:9px}.preset ol{padding-left:20px}}
 </style>
 </head>
 <body>
@@ -424,7 +436,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
-const icons={"Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","Target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","ChartNoAxesColumn":"<path d=\"M5 21v-6\"/><path d=\"M12 21V3\"/><path d=\"M19 21V9\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","Gift":"<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CodeXml":"<path d=\"m18 16 4-4-4-4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"m14.5 4-5 16\"/>","Dumbbell":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","Music":"<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","Leaf":"<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>","Briefcase":"<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","Coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","Flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Medal":"<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\"/><path d=\"M11 12 5.12 2.2\"/><path d=\"m13 12 5.88-9.8\"/><path d=\"M8 7h8\"/><circle cx=\"12\" cy=\"17\" r=\"5\"/><path d=\"M12 18v-2h-.5\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","Mountain":"<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>","Bike":"<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>","Brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5\"/><path d=\"M17.997 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.464\"/><path d=\"M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.464\"/><path d=\"M6.003 5.125a4 4 0 0 0-2.526 5.77\"/>","Palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Smile":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\"/><line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","FolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","Flower2":"<path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M12 10v12\"/><path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z\"/><path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z\"/>","Star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","GraduationCap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","CircleEllipsis":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M17 12h.01\"/><path d=\"M12 12h.01\"/><path d=\"M7 12h.01\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","ArrowUp":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","ArrowDown":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","ListOrdered":"<path d=\"M11 5h10\"/><path d=\"M11 12h10\"/><path d=\"M11 19h10\"/><path d=\"M4 4h1v5\"/><path d=\"M4 9h2\"/><path d=\"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02\"/>","ChartGantt":"<path d=\"M10 6h8\"/><path d=\"M12 16h6\"/><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M8 11h7\"/>"};
+const icons={"Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","Target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","ChartNoAxesColumn":"<path d=\"M5 21v-6\"/><path d=\"M12 21V3\"/><path d=\"M19 21V9\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","Gift":"<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CodeXml":"<path d=\"m18 16 4-4-4-4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"m14.5 4-5 16\"/>","Dumbbell":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","Music":"<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","Leaf":"<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>","Briefcase":"<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","Coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","Flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Medal":"<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\"/><path d=\"M11 12 5.12 2.2\"/><path d=\"m13 12 5.88-9.8\"/><path d=\"M8 7h8\"/><circle cx=\"12\" cy=\"17\" r=\"5\"/><path d=\"M12 18v-2h-.5\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","Mountain":"<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>","Bike":"<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>","Brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5\"/><path d=\"M17.997 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.464\"/><path d=\"M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.464\"/><path d=\"M6.003 5.125a4 4 0 0 0-2.526 5.77\"/>","Palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Smile":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\"/><line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","FolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","Flower2":"<path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M12 10v12\"/><path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z\"/><path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z\"/>","Star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","GraduationCap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","CircleEllipsis":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M17 12h.01\"/><path d=\"M12 12h.01\"/><path d=\"M7 12h.01\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","ArrowUp":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","ArrowDown":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","ListOrdered":"<path d=\"M11 5h10\"/><path d=\"M11 12h10\"/><path d=\"M11 19h10\"/><path d=\"M4 4h1v5\"/><path d=\"M4 9h2\"/><path d=\"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02\"/>","Earth":"<path d=\"M21.54 15H17a2 2 0 0 0-2 2v4.54\"/><path d=\"M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17\"/><path d=\"M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","Play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","ChartGantt":"<path d=\"M10 6h8\"/><path d=\"M12 16h6\"/><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M8 11h7\"/>"};
 
 'use strict';
 const $=q=>document.querySelector(q),modal=$('dialog'),app=$('#app');
@@ -434,8 +446,8 @@ const num=x=>Number(x).toLocaleString(locale(),{maximumFractionDigits:2});
 const pretty=(d,long=false)=>new Date(d+'T12:00:00').toLocaleDateString(locale(),long?{weekday:'long',month:'long',day:'numeric'}:{month:'short',day:'numeric',year:'numeric'});
 const names=()=>({Today:L('Today','Oggi'),Areas:L('Life areas','Aree'),Goals:L('Goals','Obiettivi'),Habits:L('Habits','Abitudini'),Progress:L('Progress','Progressi'),Rewards:L('Rewards','Premi')});
 const pages={Today:'Sun',Areas:'FolderOpen',Goals:'Target',Habits:'Leaf',Progress:'ChartNoAxesColumn',Rewards:'Gift'};
-const art=['Mountain','GraduationCap','Dumbbell','BookOpen','Heart','Briefcase','Wallet','Leaf','Music','Palette','Bike','Smile'];
-const colors=[0,2,4,1,6,2,5,0,3,4,7,1];
+const art=['Mountain','GraduationCap','Dumbbell','BookOpen','Heart','Briefcase','Wallet','Leaf','Music','Palette','Bike','Smile','Earth'];
+const colors=[0,2,4,1,6,2,5,0,3,4,7,1,2];
 const empty=()=>({version:3,areas:[],goals:[],tasks:[],logs:[],claimed:[],moments:[],events:[],name:''});
 const key='upgrade-your-life.v2';
 let db=empty(),page='Today',range=7,areaId='',goalId='',unsaved=false,toastTimer,damaged=false;
@@ -568,7 +580,7 @@ function toggleStep(g,r){
  if(!r?.manual)return;
  const existing=loggedStep(g,r);
  if(existing){db.logs=db.logs.filter(l=>l!==existing);change(L('Milestone reopened','Tappa riaperta'))}
- else complete(g,r.name,0,uid(),r)
+ else complete(g,r.videoStep?g.title:r.name,0,uid(),r)
 }
 function shiftStep(g,r,delta){
  const list=steps(g),i=list.indexOf(r);
@@ -647,10 +659,93 @@ function moments(a){
 function goalCards(goals){
  return `<div class="grid">${goals.map(g=>btn('openGoal',`<div class="line">${badge(areaOf(g))}<small>${esc(g.area)}</small></div><h3>${esc(g.title)}</h3>${progress(g)}<small>${finished(g)?L('Goal achieved','Obiettivo raggiunto'):g.due?pretty(g.due):L('View goal','Apri obiettivo')} ${icon('ChevronRight',15)}</small>`,'panel left goal',g.id)).join('')}</div>`
 }
+
+const worldNames=['Understanding the world','Capire il mondo'];
+const worldTitle=()=>L(...worldNames);
+const films=[
+ ['mScpHTIi-kM','This game theory problem will change the way you see the world','Questo problema di teoria dei giochi cambierà il tuo modo di vedere il mondo',
+ 'A choice that pays off once can cost you trust over time. Think of a recurring disagreement and ask what would make cooperation worthwhile for both of you.',
+ 'Una scelta vantaggiosa oggi può costarti la fiducia di qualcuno domani. Pensa a un conflitto ricorrente e chiediti cosa renderebbe conveniente collaborare per entrambi.'],
+ ['1-TZqOsVCNM','How to Get Rich','Come diventare ricchi',
+ 'Naval distinguishes wealth from status. Before taking on another commitment, ask whether it builds a skill or an asset that will still be useful in five years.',
+ 'Naval distingue la ricchezza dal prestigio sociale. Prima di prendere un altro impegno, chiediti se ti aiuterà a sviluppare una competenza o a creare qualcosa di utile anche tra cinque anni.'],
+ ['V_Z8XoPVDBg','The Power of Delusional Self Belief','La forza di una fiducia in sé fuori dal comune',
+ 'Waiting to feel qualified can keep you from getting the practice you need. Pick one intimidating task, try a small version of it and use feedback to guide your next attempt.',
+ 'Aspettare di sentirti all’altezza può impedirti di fare pratica. Scegli qualcosa che ti intimorisce, fai una piccola prova e usa i riscontri per migliorare al prossimo tentativo.'],
+ ['84er5b6v8wc','How Dune explains political power','Come Dune spiega il potere politico',
+ 'Dune offers a way to spot who holds power. In your next group decision, notice who controls resources, who has allies and whose support could change the outcome.',
+ 'Dune aiuta a capire chi detiene il potere. Alla prossima decisione di gruppo, osserva chi controlla le risorse, chi ha alleati e quale appoggio potrebbe cambiare l’esito.'],
+ ['iqAtBbGr3VY','Selling with Logic To Make Lots of Money [Alex Hormozi]','Vendere con la logica per guadagnare di più [Alex Hormozi]',
+ 'Knowing how a seller handles objections helps you evaluate a pitch. Before buying, write down the problem you want to solve and what evidence would convince you the offer fits.',
+ 'Capire come un venditore risponde alle obiezioni ti aiuta a valutare un’offerta. Prima di acquistare, scrivi quale problema vuoi risolvere e quali prove ti convincerebbero che la proposta fa al caso tuo.']
+];
+const film=g=>films.find(f=>f[0]===g?.video);
+const filmName=f=>L(f[1],f[2]);
+const filmNote=f=>L(f[3],f[4]);
+const watchNames=['Watch the video','Guarda il video'];
+const worldArea=()=>db.areas.find(a=>a.preset==='world');
+function localizeWorld(){
+ const a=worldArea();
+ if(a&&worldNames.includes(a.title)&&a.title!==worldTitle()&&!db.areas.some(x=>x.title.toLowerCase()===worldTitle().toLowerCase())){
+  for(const x of [...db.goals,...db.events,...db.moments])if(x.area===a.title)x.area=worldTitle();
+  a.title=worldTitle()
+ }
+ for(const g of goalList()){
+  const f=film(g);if(!f)continue;
+  if([f[1],f[2]].includes(g.title))g.title=filmName(f);
+  for(const r of steps(g))if(r.videoStep&&watchNames.includes(r.name))r.name=L(...watchNames);
+  for(const entry of entries(g))if(entry.milestone&&[f[1],f[2]].includes(entry.title))entry.title=filmName(f)
+ }
+}
+function addWorld(){
+ const existing=worldArea();
+ if(existing)return navigate('Areas',existing.id);
+ let title=worldTitle(),i=1;
+ while(db.areas.some(a=>a.title.toLowerCase()===title.toLowerCase()))title=worldTitle()+' ('+(++i)+')';
+ const a={id:uid(),title,icon:'Earth',preset:'world'};
+ db.areas.push(a);
+ for(const f of films)db.goals.push({id:uid(),kind:'project',title:filmName(f),area:title,video:f[0],start:0,target:null,due:'',unit:'',why:'',rewards:[{id:uid(),name:L(...watchNames),manual:true,title:'',from:'',to:'',at:null,videoStep:true}]});
+ save();navigate('Areas',a.id)
+}
+function suggested(){
+ if(worldArea())return '';
+ return `<div class="section"><h2>${L('Suggested prebuilt areas','Aree predefinite suggerite')}</h2></div>
+ <section class="panel preset">${badge({icon:'Earth'})}<div class="grow"><div class="eyebrow">${L('5 video objectives','5 obiettivi video')}</div><h3>${worldTitle()}</h3>
+ <p>${L('Explore cooperation, wealth, self-belief, political power and persuasion.','Esplora la cooperazione, la ricchezza, la fiducia in te, il potere politico e la persuasione.')}</p>
+ <details><summary>${L('Preview videos','Anteprima dei video')}</summary><ol>${films.map(f=>`<li>${esc(filmName(f))}</li>`).join('')}</ol></details></div>
+ ${btn('addWorld',icon('Plus',21)+L('Add','Aggiungi'),'primary','',L('Add ','Aggiungi ')+worldTitle())}</section>`
+}
+function watchStep(g){return steps(g).find(r=>r.videoStep&&r.manual)}
+function videoCount(list){
+ const n=list.filter(g=>watchStep(g)&&stepReached(g,watchStep(g))).length;
+ return `${n} / ${list.length} ${L('videos watched','video visti')}`
+}
+function videoCard(g,detail=false){
+ const f=film(g),r=watchStep(g),yes=r&&stepReached(g,r);
+ const title=detail?esc(f[1]):btn('openGoal',esc(g.title)+icon('ChevronRight',16),'left',g.id);
+ return `<article class="panel lesson"><div class="eyebrow">Video ${films.indexOf(f)+1} ${yes?' · '+L('Watched','Visto'):''}</div><h3>${title}</h3>
+ ${!detail&&g.title!==f[1]?`<small lang="en">${esc(f[1])}</small>`:''}
+ <p>${esc(filmNote(f))}</p><div class="videoActions">${btn('watch',icon('Play',16)+L('Watch','Guarda'),'primary',g.id)}
+ ${r?btn('watched',icon(yes?'CircleCheck':'Check',16)+L(yes?'Mark unwatched':'Mark watched',yes?'Segna come da vedere':'Segna come visto'),'secondary',g.id):''}
+ <a href="https://www.youtube.com/watch?v=${f[0]}" target="_blank" rel="noopener noreferrer">${L('Open on YouTube','Apri su YouTube')} ↗</a></div></article>`
+}
+function videoList(list){
+ return stack(panel(`<strong>${videoCount(list)}</strong>`+meter(list.filter(g=>watchStep(g)&&stepReached(g,watchStep(g))).length,list.length)),...list.map(g=>videoCard(g)))
+}
+function playFilm(g){
+ const f=film(g);if(!f)return;
+ const r=watchStep(g);
+ dialog(filmName(f),`<p>${esc(filmNote(f))}</p><iframe title="${esc(f[1])}" src="https://www.youtube-nocookie.com/embed/${f[0]}?playsinline=1&amp;hl=${lang}" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`,null,null,
+ `<a href="https://www.youtube.com/watch?v=${f[0]}" target="_blank" rel="noopener noreferrer">${L('Open on YouTube','Apri su YouTube')} ↗</a>`+(r&&!stepReached(g,r)?btn('watched',icon('Check',16)+L('Mark watched','Segna come visto'),'primary',g.id):''))
+}
+modal.onclose=()=>{if(!modal.open)modal.querySelector('iframe')?.remove?.()};
+
+
 function areaCards(){
  return `<div class="grid">${db.areas.map(a=>{
   const own=g=>g.area===a.title;
-  return btn('openArea',`<div class="line">${badge(a)}${icon('ChevronRight',17)}</div><h3>${esc(a.title)}</h3><p>${names().Goals} · ${goalList().filter(own).length} &nbsp; ${names().Habits} · ${habitList().filter(own).length}</p>`,'panel left',a.id)
+  const videos=goalList().filter(g=>own(g)&&film(g));
+  return btn('openArea',`<div class="line">${badge(a)}${icon('ChevronRight',17)}</div><h3>${esc(a.title)}</h3><p>${names().Goals} · ${goalList().filter(own).length} &nbsp; ${names().Habits} · ${habitList().filter(own).length}</p>${videos.length?'<small>'+videoCount(videos)+'</small>':''}`,'panel left',a.id)
  }).join('')}</div>`
 }
 function habitCards(list){
@@ -662,7 +757,7 @@ function habitCards(list){
 function areaScreen(a){
  const own=g=>g.area===a.title,goals=goalList().filter(own),habits=habitList().filter(own);
  return back('areas',names().Areas)+header(esc(a.title),edit('area',a.id))+
- stack(heading(names().Goals,createGoal()),goals.length?goalCards(goals):panel(`<p>${L('Give this area a goal. Set a target, then add milestones and daily tasks.','Scegli un obiettivo per quest’area. Definisci il risultato, poi aggiungi tappe e attività quotidiane.')}</p>`),
+ stack(heading(names().Goals,createGoal()),goals.some(film)?stack(videoList(goals.filter(film)),goalCards(goals.filter(g=>!film(g)))):goals.length?goalCards(goals):panel(`<p>${L('Give this area a goal. Set a target, then add milestones and daily tasks.','Scegli un obiettivo per quest’area. Definisci il risultato, poi aggiungi tappe e attività quotidiane.')}</p>`),
  moments(a),heading(names().Habits,createHabit()),habitCards(habits))
 }
 
@@ -814,7 +909,7 @@ function goalScreen(g){
  ${next?.title||final?`<div class="giftLine">${icon('Gift',16)}${esc(next?.title||final.title)}${!next?.title?' · '+L('Final reward','Premio finale'):''}</div>`:''}</section>`:'';
  const side=stack(goalTasks(g),nextCard);
  const main=layout==='plan'?stack(roadmap(g),`<div class="goalColumns">${goalTasks(g)}${nextCard}</div>`):`<div class="goalColumns">${roadmap(g)}${side}</div>`;
- return banner+stack(main,history.length?panel(heading(L('Recent activity','Attività recenti'))+timeline(history)):'')
+ return banner+stack(...(film(g)?[videoCard(g,true)]:[]),main,history.length?panel(heading(L('Recent activity','Attività recenti'))+timeline(history)):'')
 }
 
 
@@ -838,8 +933,9 @@ function content(){
  if(findGoal(goalId))return goalScreen(findGoal(goalId));
  if(page==='Today')return todayScreen();
  if(page==='Areas'&&currentArea())return areaScreen(currentArea());
+ if(page==='Areas')return header(names().Areas,createArea())+areaCards()+suggested();
  if(!db.areas.length)return header(names()[page])+blank('Mountain',L('Start with a life area','Inizia da un’area di vita'),L('Choose what you want to work on.','Scegli su cosa vuoi lavorare.'),createArea());
- if(page==='Areas')return header(names().Areas,createArea())+areaCards();
+ 
  if(page==='Goals')return header(names().Goals,createGoal())+(goalList().length?goalCards(goalList()):blank('Target',L('What do you want to achieve?','Cosa vuoi raggiungere?'),L('Choose milestones, a numerical target, or both.','Scegli le tappe, un valore numerico o entrambi.')));
  if(page==='Habits')return header(names().Habits,createHabit())+(habitList().length?habitCards(habitList()):blank('Leaf',L('Choose a routine','Scegli una routine'),L('Pick the days when you want to practice it.','Scegli i giorni in cui vuoi praticarla.')));
  if(page==='Rewards')return header(names().Rewards,link('Goals',names().Goals))+(rewards().length?`<div class="grid">${rewards().map(rewardCard).join('')}</div>`:blank('Gift',L('Choose a reward in advance','Scegli un premio in anticipo'),L('Add a reward to a goal or one of its milestones.','Aggiungi un premio a un obiettivo o a una delle sue tappe.')));
@@ -847,6 +943,7 @@ function content(){
  return header(names().Progress)+stack(chart(range),goalCards(goalList()),panel(heading(L('History','Cronologia'))+(timeline(all)||`<p>${L('Your completed tasks and personal wins will appear here.','Qui vedrai le attività completate e i tuoi successi personali.')}</p>`)))
 }
 function render(){
+ localizeWorld();
  document.documentElement.lang=lang;
  document.title='Upgrade Your Life · '+names()[page];
  $('.brand').setAttribute('aria-label','Upgrade Your Life');
@@ -859,7 +956,7 @@ function navigate(p,a='',g=''){
  layout='road';arranging=false;modal.close();page=p;areaId=a;goalId=g;render();window.scrollTo(0,0)
 }
 function areaForm(a){
- const labels=L(['Mountain','Education','Fitness','Reading','Heart','Work','Money','Nature','Music','Art','Cycling','Smile'],['Montagna','Istruzione','Fitness','Lettura','Cuore','Lavoro','Denaro','Natura','Musica','Arte','Ciclismo','Sorriso']);
+ const labels=L(['Mountain','Education','Fitness','Reading','Heart','Work','Money','Nature','Music','Art','Cycling','Smile','World'],['Montagna','Istruzione','Fitness','Lettura','Cuore','Lavoro','Denaro','Natura','Musica','Arte','Ciclismo','Sorriso','Mondo']);
  const picker=`<fieldset><legend>${L('Icon','Icona')}</legend><div class="week icons">${art.map((i,j)=>`<label title="${labels[j]}"><input type="radio" name="symbol" value="${i}" aria-label="${labels[j]}" ${(a?.icon||art[0])===i?'checked':''}><span>${icon(i)}</span></label>`).join('')}</div></fieldset>`;
  dialog(a?L('Edit area','Modifica area'):L('Create life area','Crea area di vita'),field(L('Area name','Nome dell’area'),'title',a?.title)+picker,a?saveLabel():L('Create area','Crea area'),f=>{
   const title=f.title.trim();
@@ -1141,6 +1238,9 @@ document.addEventListener('click',e=>{
   case 'export':download(JSON.stringify(db,null,2));break;
   case 'old':download(localStorage.getItem('milestone.v1.demo'),'-legacy');break;
   case 'import':$('#upload').click();break;
+  case 'addWorld':addWorld();break;
+  case 'watch':playFilm(g);break;
+  case 'watched':if(film(g)&&watchStep(g))toggleStep(g,watchStep(g));break;
   case 'area':areaForm(a);break;
   case 'areas':navigate('Areas');break;
   case 'openArea':navigate('Areas',id);break;
