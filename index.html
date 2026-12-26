@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf6">
+<title>Milestone · Today</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23195848'/%3E%3Cpath fill='%23fff' d='M4 30 15 8 20 18 24 11 36 30H26L15 16 10 30Z'/%3E%3C/svg%3E">
+<style>:root{--ink:#1e322c;--teal:#1d674f;--muted:#68746e;--line:#e4e7e1;--paper:#fafaf7;--gap:22px;color:var(--ink);background:var(--paper);font:15px/1.5 'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,input,select,textarea{color:inherit;font:inherit}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;background:none;cursor:pointer;padding:0;font-weight:550}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ca8e3a;outline-offset:3px}
+button:hover{color:var(--teal)}
+button:active{transform:translateY(1px)}
+svg{flex-shrink:0;vertical-align:middle}
+h1{font:normal clamp(38px,4.3vw,54px)/1.12 Georgia,'Liberation Serif',serif;letter-spacing:-1.8px;color:#163e32}
+h2{font-size:21px;letter-spacing:-.65px;line-height:1.28}
+h3{font-size:18px;letter-spacing:-.35px}
+strong,b{font-weight:620}
+p,small{color:var(--muted)}
+small{display:block;font-size:13px;line-height:1.45;font-weight:400}
+p{font-size:14px}
+.wrap{width:min(1150px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.top,nav,#tools,.day,.line,.row,.actions,.eyebrow,.section,footer{display:flex;align-items:center}
+.top,.line,.actions,.section{justify-content:space-between;gap:12px}
+.top{height:78px}
+.brand{font:700 26px/1 Georgia,serif;letter-spacing:-1.2px;color:#164938;gap:9px}
+nav{height:100%;gap:clamp(16px,2.5vw,36px)}
+nav button{height:100%;position:relative;color:#63716b;font-size:14px}
+nav [aria-current]{color:var(--teal);font-weight:650}
+nav [aria-current]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:4px 4px 0 0;background:var(--teal)}
+#tools{gap:15px}
+.demo,.secondary,.primary{padding:9px 15px;border-radius:10px;font-size:14px}
+.demo{color:#536b60;background:#f0f4ef;padding:6px 12px;font-size:12px;border-radius:20px}
+.quiet{height:34px;width:34px;border-radius:50%;color:#62736c;flex-shrink:0}
+.secondary{color:var(--teal);border:1px solid #d8e5dc;background:#f9fcf9}
+.primary{color:white;background:var(--teal);padding:11px 18px}
+.primary:hover{color:white;background:#184c3a}
+.secondary:hover,.quiet:hover,.demo:hover{background:#e8f1eb;color:var(--teal)}
+.link,.danger{font-size:14px;color:var(--teal);font-weight:600}
+.link:hover,.danger:hover{text-decoration:underline}
+.danger,[role=alert]{color:#a63b31}
+#app{padding:28px 0 36px;overflow-wrap:anywhere}
+.hero{isolation:isolate;position:relative;overflow:hidden;border-radius:22px;min-height:218px;background:#f6f3e6;display:flex;align-items:center;padding:36px 4%;margin-bottom:var(--gap)}
+#hills,.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.day,.eyebrow{gap:8px;color:#436254;font-size:14px;font-weight:550}
+.welcome h1{margin:10px 0 24px}
+.welcome{max-width:60%}
+.welcome .line,.welcome .meter{width:min(310px,100%);font-size:14px}
+.welcome b{color:var(--teal)}
+.meter{height:8px;border-radius:15px;overflow:hidden;background:#e7ede8;margin:11px 0}
+.meter i{display:block;height:100%;background:var(--teal);border-radius:inherit}
+.welcome .meter{margin-bottom:0;background:#d9dfcb}
+.columns{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(345px,1fr);gap:var(--gap)}
+aside{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.panel{display:block;border:1px solid var(--line);border-radius:19px;background:#fff;padding:24px 26px;box-shadow:0 2px 5px #20342603;min-width:0}
+.todo{padding:24px 28px 10px}
+.todo>.line{padding-bottom:13px}
+.row{gap:15px;padding:17px 0;min-height:82px}
+.row+.row{border-top:1px solid #edf0ec}
+.left{text-align:left;justify-content:flex-start}
+.grow{flex:1;display:block;min-width:0}
+.row strong{display:block;letter-spacing:-.22px;font-size:16px}
+.row small{margin-top:3px}
+.quantity{font-weight:500;font-size:13px;max-width:23%;color:#5e6e67}
+.row .quiet{margin:0 -9px 0 -6px;color:#7d8d83}
+.badge{display:inline-grid;place-items:center;background:#e1f1e7;color:#2c8057;width:44px;height:44px;border-radius:14px;flex-shrink:0}
+.a1,.a5{background:#fbefdc;color:#ab691c}
+.a2,.a6{background:#e6eefb;color:#3a6ba8}
+.a4,.a7{background:#f9e7e1;color:#ba5e3c}
+.a3{background:#eee8f9;color:#805aaf}
+.check{min-width:36px;min-height:44px;margin:0 -4px 0 -6px}
+.check span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;border:1.6px solid #bdc9c1}
+.check:hover span{border-color:var(--teal);box-shadow:0 0 0 4px #e9f5ea}
+.checked .check span{background:var(--teal);border-color:var(--teal);color:white}
+.checked strong{text-decoration:line-through;color:#7a8781;font-weight:500}
+.checked .badge{opacity:.72}
+.prize{background:#fff4df;border-color:#f3e5ca;padding:16px 25px 20px;color:#523c28}
+.prize .eyebrow,.prize button.quiet{color:#91521d}
+.eyebrow{text-transform:uppercase;letter-spacing:1.25px;font-size:12px;font-weight:700}
+.rewardBody{width:100%;min-height:92px;margin:-3px 0;justify-content:space-between}
+.rewardBody h2{font:normal 26px/1.2 Georgia,serif;letter-spacing:-.7px;color:#4c351d}
+.rewardBody p{margin-top:6px;color:#806344;font-weight:400}
+.rewardBody>svg{max-width:32%;color:#ca823d}
+.prize .meter{background:#f3debc;height:7px;margin:10px 0 7px}
+.prize .meter i{background:#d08a41}
+.prize .line:last-child{font-size:13px;font-weight:550}
+.chart{flex:1;padding-bottom:46px}
+.chart p{margin-top:6px}
+.chart b{color:var(--ink)}
+.bars{display:flex;align-items:end;height:98px;gap:2%;margin-top:18px}
+.bars>div{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative;min-width:0}
+.stick{width:60%;max-width:37px;background:#b6d6c4;border-radius:6px 6px 2px 2px}
+.bars>div:last-child .stick{background:var(--teal)}
+.bars small{position:absolute;top:calc(100% + 6px);font-size:12px}
+.heading{margin:10px 0 25px}
+.section{margin:30px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.grid .panel h3{margin:16px 0 9px}
+.grid .panel .line{font-size:14px}
+button.panel:hover{border-color:#91b7a1;box-shadow:0 4px 14px #3855400b}
+.grid .panel button{margin-top:10px}
+.empty{padding:44px 12px;text-align:center;color:var(--teal)}
+.empty p,.empty h3{margin:10px 0}
+.empty button{margin-top:15px}
+footer{gap:12px;justify-content:center;font-size:13px;color:var(--muted);margin:36px 0 8px}
+dialog{color:inherit;border:none;padding:26px;width:min(92%,490px);max-height:90dvh;border-radius:20px;box-shadow:0 16px 80px #14251e35;overflow-wrap:anywhere}
+dialog::backdrop{background:#182c2666;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}
+form .row{padding:5px 0;min-height:56px}
+form h3{margin-top:5px}
+form label{display:grid;font-size:13px;font-weight:600;gap:6px;min-width:0}
+form input,form select,form textarea{padding:10px;border:1px solid #d9dfda;background:white;border-radius:9px;font-size:15px;font-weight:400;width:100%;min-width:0}
+form input[type=date]{min-height:45px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.actions{margin-top:5px;flex-wrap:wrap}
+.actions .primary{margin-left:auto}
+#error:empty,.actions:empty{display:none}
+#unit{margin-top:-10px}
+.celebrate{text-align:center;padding:25px 0;color:var(--teal);background:#f6f4e6;border-radius:14px}
+.celebrate svg{color:#bb7c28}
+#toast{position:fixed;z-index:5;bottom:32px;left:50%;transform:translateX(-50%);padding:14px 20px;background:#183e32;color:white;box-shadow:0 6px 20px #0002;border-radius:13px;max-width:90%;width:max-content;overflow-wrap:anywhere}
+@media(max-width:1000px){
+ :root{--gap:16px}
+ nav{gap:18px}
+ .brand{font-size:23px}
+ nav button{font-size:13px;gap:5px}
+ .top,#tools{gap:8px}
+ .panel{padding-left:19px;padding-right:19px}
+ .columns{grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr)}
+ .row{gap:10px}.row strong{font-size:15px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scene{height:210px;top:auto}
+}
+@media(max-width:840px){
+ .top{height:auto;display:grid;grid-template-columns:1fr auto;gap:0}
+ .brand{justify-self:start;height:64px}
+ nav{grid-area:2/1/3/3;justify-content:space-between;height:46px}
+ .columns{display:block}
+ aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--gap)}
+ .hero{min-height:188px;padding:26px 4%}
+ .scene{height:100%}
+ .welcome{max-width:72%}
+ .welcome .line,.welcome .meter{width:min(265px,100%)}
+ .bars{height:78px}
+ #app{padding-top:20px}
+}
+@media(max-width:640px){
+ .wrap{width:93%}
+ nav button{flex-direction:column;gap:2px;font-size:12px;flex:1}
+ nav{height:56px;gap:2px}
+ .demo{padding:6px 9px}
+ .hero{padding:23px 19px 116px;min-height:232px;border-radius:16px;background:#f5f1df}
+ .welcome{max-width:100%;width:100%}
+ .welcome h1{font-size:35px;margin:7px 0 14px}
+ .welcome .line,.welcome .meter{width:100%}
+ .scene{width:150%;left:-50%;height:132px;mask-image:linear-gradient(transparent,#000 44%)}
+ .panel{padding:18px 16px;border-radius:16px}
+ .todo{padding-bottom:5px}
+ .todo>.line{padding-bottom:5px}
+ h2{font-size:18px}
+ .row{gap:9px;padding:14px 0;min-height:73px}
+ .row .badge{width:36px;height:36px;border-radius:11px}
+ .row .quantity{display:none}
+ .row small{font-size:12px}
+ .row .quiet{width:28px}
+ .check{min-width:30px;margin-right:0}
+ .secondary{font-size:13px;padding:8px 10px;gap:3px}
+ .grid,aside{grid-template-columns:1fr}
+ .chart{padding-bottom:46px}
+ .prize{padding:15px 20px 19px}
+ .heading h1{font-size:33px}
+ .heading .primary{padding:10px 12px}
+ dialog{padding:20px}
+ .line{gap:6px}
+ footer{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><button class="brand" data-go="Today" aria-label="Milestone home"><svg width="37" height="36" viewBox="0 0 40 36" aria-hidden="true"><circle cx="29" cy="7" r="4.5" fill="#edab54"/><path fill="#28745d" d="M0 31 15 4l5 9-10 18Z"/><path fill="#174a40" d="m13 31 11-18 15 18h-9l-6-8-4.5 8Z"/></svg>Milestone</button><nav></nav><div id="tools"></div></div></header>
+<main class="wrap" id="app"></main>
+<dialog aria-labelledby="dialogTitle"></dialog>
+<div role="status" id="toast" hidden></div><input type="file" id="upload" accept=".json,application/json" hidden>
+<template id="art">
+<svg viewBox="0 0 1200 250" class="scene" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0.2" y2="1"><stop stop-color="#d0e5df"/><stop offset=".53" stop-color="#fae4be"/><stop offset="1" stop-color="#ffcf88"/></linearGradient>
+<linearGradient id="mist"><stop stop-color="#f5f1df"/><stop offset=".23" stop-color="#f5f1df"/><stop offset=".4" stop-color="#f5f1df" stop-opacity=".85"/><stop offset=".63" stop-color="#fff3df" stop-opacity="0"/></linearGradient>
+<linearGradient id="sun" x2=".2" y2="1"><stop stop-color="#ffbd57"/><stop offset="1" stop-color="#ffe7a0"/></linearGradient>
+<linearGradient id="hill" x2="1" y2="0"><stop stop-color="#a4b371"/><stop offset="1" stop-color="#477d59"/></linearGradient>
+<path id="pine" d="M-1 0v-9l-11 1 7-8-5 1 6-9-4 1 5-8-3 1 4-8-2 1 4-14 4 14-2-1 4 8-3-1 6 9-5-2 7 9-6-1 8 8-12-1v9Z"/>
+<path id="bird" d="M0 0q7-1 12 5 3-7 13-8-8 3-12 12Q8 2 0 0"/>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<rect width="1200" height="250" fill="url(#sky)"/>
+<circle cx="869" cy="102" r="91" fill="#ffecaf" opacity=".36"/>
+<circle cx="869" cy="102" r="68" fill="url(#sun)"/>
+<g fill="#fff9de" opacity=".78"><path d="M458 81q71-3 80-12t37-5q26-24 53-1 18-3 29 6l96 5Z"/><path d="M934 52q65-3 77-13t38-4q19-14 40 2 28 0 40 7l71 1v5Z"/><path d="m767 102 48-6q14-8 24 0l64 4Z"/></g>
+<g fill="#32534b"><use href="#bird" transform="translate(719 58) scale(.85) rotate(-11)"/><use href="#bird" transform="translate(761 42) scale(.59) rotate(14)"/><use href="#bird" transform="translate(755 75) scale(.44)"/></g>
+<path fill="#e6b777" d="M350 161 610 82l49 19 18-7 56 24 39-14 14 5 24-6 65 33 107-56 31 9 75-30 112 51v140H350Z"/>
+<path fill="#b6b690" d="m280 168 218-48 98-30 15-9 26 27 15 3 26 20 44-11 47 16 48-14 94 37 194-33 95 20v104H280Z"/>
+<path fill="#84a596" d="m400 153 108-38 82 41 79-26 25-18 62 40 46-7 39 10 71-41 22 2 72-35 26-23 40 31 24-2 33 14 71-10v149H400Z"/>
+<path fill="#648d80" d="m810 175 104-46 36-4 40-22 42-35-27 43 47-7 64 30 84-24v140H810Z"/>
+<path fill="#457d71" d="M320 140q110-54 206-11l68 12 91 30 88 7 68 22 121-32 88-18 150-55v155H320Z"/>
+<path fill="#ffedba" d="M687 174q111-8 173-2l112-11-53 25-44 32H742Z"/>
+<path fill="#efc785" d="m792 181 145-5-83 9 45 1-180 7Z"/>
+<g id="farTrees" fill="#397466"></g>
+<path fill="#397466" d="M885 201q113-49 171-56t144-42v147H885Z"/>
+<path fill="url(#hill)" d="M280 151Q459 92 656 182c54 25 139 0 212 24q63 19 114 44H280Z"/>
+<path fill="#dfc882" d="M649 181c106 19 194 0 218 15 18 13-108 16-66 29q28 9 93 25h-86c-138-51 77-43 47-55-39-8-158 0-206-14"/>
+<path fill="#285c50" d="M860 250q137-79 340-79v79Z"/>
+<g id="nearTrees" fill="#285c50"></g>
+<path fill="#17473e" d="M947 250q96-37 253-77v77Z"/>
+<g id="trees" fill="#17473e"></g>
+<path fill="#375f44" d="M251 233q150-101 395-14l78 31H251Z"/>
+<g id="westTrees" fill="#375f44"></g>
+<path fill="#d2923b" d="M972 250q41-23 89-12 23-29 62-24 22-16 77-15v51Z"/>
+<path fill="#123c33" d="M999 250q138-21 201-42v42Z"/>
+<rect width="1200" height="250" fill="url(#mist)"/>
+<rect width="1200" height="250" opacity=".095" filter="url(#grain)" style="mix-blend-mode:multiply"/>
+</svg>
+</template>
+<script>
+/* Lucide icons
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const icons={"Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","Target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","ChartNoAxesColumn":"<path d=\"M5 21v-6\"/><path d=\"M12 21V3\"/><path d=\"M19 21V9\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","Gift":"<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CodeXml":"<path d=\"m18 16 4-4-4-4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"m14.5 4-5 16\"/>","Dumbbell":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","Music":"<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","Leaf":"<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>","Briefcase":"<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","Coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","Flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Medal":"<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\"/><path d=\"M11 12 5.12 2.2\"/><path d=\"m13 12 5.88-9.8\"/><path d=\"M8 7h8\"/><circle cx=\"12\" cy=\"17\" r=\"5\"/><path d=\"M12 18v-2h-.5\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","Mountain":"<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>","Bike":"<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>","Brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5\"/><path d=\"M17.997 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.464\"/><path d=\"M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.464\"/><path d=\"M6.003 5.125a4 4 0 0 0-2.526 5.77\"/>","Palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Smile":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\"/><line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","FolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","Flower2":"<path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M12 10v12\"/><path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z\"/><path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z\"/>","Star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","GraduationCap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","CircleEllipsis":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M17 12h.01\"/><path d=\"M12 12h.01\"/><path d=\"M7 12h.01\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>"};
+'use strict';
+const $ = q=>document.querySelector(q), modal=$('dialog'), app=$('#app');
+const pages={Today:'Sun',Goals:'Target',Progress:'ChartNoAxesColumn',Victories:'Trophy',Rewards:'Gift'};
+const areas={Fitness:'Footprints',Learning:'BookOpen',Career:'Briefcase',Wellbeing:'Flower2',Creativity:'Palette',Finance:'Wallet',Relationships:'Heart',Personal:'Mountain'};
+const icon=(name,s=19)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.Target}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=x=>Number(x).toLocaleString('en-US',{maximumFractionDigits:2});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const date=(n=0)=>{let d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const pretty=(d,long=false)=>new Date(d+'T12:00:00').toLocaleDateString('en-US',long?{weekday:'long',month:'long',day:'numeric'}:{month:'short',day:'numeric',year:'numeric'});
+let today=date(),page='Today',mode='demo',db,unsaved=false,toastTimer,range=7;
+const key='milestone.v1.';
+const workspaces={};
+const empty=()=>({goals:[],tasks:[],logs:[],claimed:[],name:''});
+function sample(){
+ const out=empty();
+ const goal=(id,title,area,unit,start,target,mid,prize,end,why)=>out.goals.push({id,title,area,unit,start,target,why,due:date(60),rewards:[{id:id+'a',at:mid,title:prize},{id:id+'b',at:target,title:end}]});
+ goal('run','Run 100 km','Fitness','km',19,100,50,'New running shoes','A weekend away','Feel strong on the trails.');
+ goal('book','Read 12 books','Learning','books',3,12,6,'Coffee & a pastry','A bookstore spree','Make more time for books.');
+ goal('app','Build my first app','Career','features',1,10,5,'Movie night','Dinner with friends','Make something I use every day.');
+ goal('music','Learn 20 songs','Creativity','songs',2,20,10,'A concert ticket','New guitar','Play for my friends.');
+ goal('mind','Meditate for 30 days','Wellbeing','days',2,30,15,'An afternoon offline','A day at the spa','Slow down before work.');
+ const task=(id,title,amount)=>out.tasks.push({id,goal:id,title,amount,day:today,repeat:true});
+ task('book','Finish my current book',1);task('app','Build the settings screen',1);task('music','Learn a new song',1);task('run','Go for a 5 km run',5);task('mind','Meditate for 10 minutes',1);
+ const log=(id,n)=>{let task=out.tasks.find(t=>t.id===id);out.logs.push({...task,id:uid(),task:id,day:date(n)})};
+ [['mind','run'],['book','app','mind'],['music'],['app','run','mind','book'],['mind','music'],['run','mind','music'],['run','mind']].forEach((ids,i)=>ids.forEach(id=>log(id,i-6)));
+ return out;
+}
+function notify(msg){
+ const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3700)
+}
+function save(){
+ workspaces[mode]=db;
+ try{localStorage.setItem(key+mode,JSON.stringify(db));localStorage.setItem(key+'space',mode);unsaved=false}
+ catch{unsaved=true}
+}
+function load(space){
+ mode=space;let raw;
+ try{raw=localStorage.getItem(key+mode)}catch{}
+ db=workspaces[mode]|| (raw?JSON.parse(raw):mode==='demo'?sample():empty());
+ save();page='Today';render();
+}
+const findGoal=id=>db.goals.find(g=>g.id===id);
+const entries=g=>db.logs.filter(l=>l.goal===g.id);
+const total=g=>Math.round(entries(g).reduce((s,l)=>s+l.amount,g.start)*100)/100;
+const pct=(value,target)=>Math.min(100,Math.floor(value*100/target+1e-8));
+const active=()=>db.goals.filter(g=>total(g)<g.target);
+const done=t=>db.logs.find(l=>l.task===t.id&&l.day===today);
+const tasks=()=>db.tasks.filter(t=>done(t)||(t.day<=today&&(t.repeat||!db.logs.some(l=>l.task===t.id))&&total(findGoal(t.goal))<findGoal(t.goal).target));
+const rewards=()=>db.goals.flatMap(g=>g.rewards.map(r=>({...r,g,value:total(g),claimed:db.claimed.includes(r.id)})));
+const meter=(x,y)=>`<div class="meter" role="progressbar" aria-label="Progress" aria-valuenow="${pct(x,y)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct(x,y)}%"></i></div>`;
+const badge=g=>`<span class="badge a${Object.keys(areas).indexOf(g.area)}">${icon(areas[g.area],21)}</span>`;
+const btn=(action,body,cls='',id='',label='')=>`<button type="button" class="${cls}" data-act="${action}" data-id="${esc(id)}" ${label?'aria-label="'+esc(label)+'" title="'+esc(label)+'"':''}>${body}</button>`;
+const link=(p,title)=>`<button data-go="${p}" class="link">${title} ${icon('ArrowRight',16)}</button>`;
+const blank=(symbol,heading,text,button='')=>`<div class="empty">${icon(symbol,30)}<h3>${heading}</h3><p>${text}</p>${button}</div>`;
+const newGoal=()=>btn('goal',icon('Plus')+'New goal','primary');
+const newTask=()=>btn('task',icon('Plus',17)+'Add action','secondary');
+function landscape(){
+ const scene=$('#art').content.cloneNode(true);
+ let seed=81;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ function forest(id,num,start,width,low,high,base){
+  const group=scene.querySelector('#'+id);
+  for(let i=0;i<num;i++){
+   const x=start+rand()*width,h=low+rand()*(high-low),t=document.createElementNS('http://www.w3.org/2000/svg','use');
+   t.setAttribute('href','#pine');t.setAttribute('transform',`translate(${x} ${base(x)}) scale(${h/60} ${h/51})`);group.append(t)
+  }
+ }
+ forest('farTrees',85,935,270,9,34,x=>199-.27*(x-935));
+ forest('westTrees',43,400,205,13,62,x=>199+.0014*(x-477)**2);
+ forest('nearTrees',61,916,288,15,64,x=>238-.22*(x-916));
+ forest('trees',32,1050,167,55,155,x=>242-.24*(x-1050));
+ $('#hills').append(scene)
+}
+function hero(){
+ const list=tasks(),n=list.filter(done).length,h=new Date().getHours();
+ return `<section class="hero"><div id="hills"></div><div class="welcome"><div class="day">${icon('CalendarDays',16)}${pretty(today,true)}</div>
+ <h1>Good ${h<12?'morning':h<18?'afternoon':'evening'}${db.name?', '+esc(db.name):''}.</h1>
+ ${list.length?`<div class="line"><strong>${n} of ${list.length} actions complete</strong><b>${pct(n,list.length)}%</b></div>${meter(n,list.length)}`:'<p>What would you like to achieve today?</p>'}</div></section>`
+}
+function listActions(){
+ let list=tasks().sort((a,b)=>Number(!!done(a))-Number(!!done(b)));
+ return `<section class="panel todo"><div class="line"><h2>Today’s actions</h2>${active().length?newTask():''}</div>
+ ${list.length?list.map(t=>{
+  const g=findGoal(t.goal),checked=!!done(t);
+  return `<div class="row ${checked?'checked':''}">${btn('toggle',`<span>${checked?icon('Check',16):''}</span>`,'check',t.id,(checked?'Undo ':'Complete ')+t.title)}
+  ${badge(g)}<button data-act="task" data-id="${t.id}" class="left grow"><strong>${esc(t.title)}</strong><small>${esc(g.title)}</small></button>
+  <span class="quantity">+${num(t.amount)} ${esc(g.unit)}</span>${btn('task',icon('ChevronRight',16),'quiet',t.id,'Action details')}</div>`
+ }).join(''):blank('Sun',active().length?'Plan a small win':'Start with one goal',active().length?'Add a clear action you can finish today.':'Pick a target and a reward you’ll look forward to.',active().length?'':newGoal())}</section>`
+}
+const cup=`<svg viewBox="0 0 140 120" width="120" height="102" aria-hidden="true">
+<ellipse cx="70" cy="97" rx="55" ry="8" fill="#ecd3ac"/>
+<ellipse cx="68" cy="88" rx="55" ry="13" fill="#c6844d"/><ellipse cx="68" cy="85" rx="55" ry="13" fill="#f5c885"/>
+<path d="M95 51q32-10 20 12-4 10-21 10" stroke="#bd6e3c" fill="none" stroke-width="8"/>
+<path d="M29 43Q32 93 66 90T103 43Z" fill="#d88143"/><path d="M31 43q10 45 43 45 29-9 29-45Z" fill="#eea557"/>
+<ellipse cx="66" cy="43" rx="38" ry="12" fill="#ffe9bf"/><ellipse cx="66" cy="45" rx="32" ry="8" fill="#794128"/>
+<path d="M47 45q0-6 16-2 26-6 19 0-3 4-18 7-14-3-17-5" fill="#edc18c"/>
+<g fill="none" stroke="#aa704b" stroke-width="2.3" stroke-linecap="round"><path d="M56 29q-6-5 0-10t1-11M72 27q-5-4 0-8t2-8"/></g>
+<path fill="#995125" d="m21 28 2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM111 12l3 9 8 2-8 3-3 9-2-9-9-3 9-2Z"/></svg>`;
+function nextReward(){
+ const r=rewards().filter(r=>!r.claimed).sort((a,b)=>Math.min(1,b.value/b.at)-Math.min(1,a.value/a.at))[0];
+ return `<section class="panel prize"><div class="line"><div class="eyebrow">${icon('Gift',18)}${r&&r.value>=r.at?'Reward unlocked':'Next reward'}</div>${btn('rewards',icon('ArrowRight',19),'quiet','','View rewards')}</div>
+ ${r?`<button class="rewardBody left" data-go="Rewards"><div class="grow"><h2>${esc(r.title)}</h2><p>${esc(r.g.title)}</p></div>${r.g.id==='book'&&r.id==='booka'?cup:icon('Gift',50)}</button>
+ ${meter(r.value,r.at)}<div class="line"><span>${num(r.value)} / ${num(r.at)} ${esc(r.g.unit)}</span><b>${pct(r.value,r.at)}%</b></div>`:'<h3>No pending rewards</h3><p>Choose a reward when you create or edit a goal.</p>'}</section>`
+}
+function chart(days=7){
+ const counts=Array.from({length:days},(_,i)=>{let day=date(i-days+1);return {day,n:db.logs.filter(l=>l.day===day).length}});
+ const max=Math.max(3,...counts.map(c=>c.n));
+ return `<section class="panel chart"><div class="line"><h2>${days===7?'Last 7 days':'Last 30 days'}</h2>${page==='Today'?link('Progress','Progress'):btn('range',days===7?'Show 30 days':'Show 7 days','link')}</div>
+ <p><b>${counts.reduce((s,c)=>s+c.n,0)}</b> actions completed</p><div class="bars">${counts.map(({day,n},i)=>`<div title="${pretty(day)} · ${n} actions" aria-label="${pretty(day)}, ${n} actions"><div class="stick" style="height:${Math.max(3,n/max*100)}%"></div><small>${days===7?new Date(day+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'}):i%5===0?Number(day.slice(-2)):''}</small></div>`).join('')}</div></section>`
+}
+function goalCards(list){
+ return `<div class="grid">${list.map(g=>`<button data-act="detail" data-id="${g.id}" class="panel left goal"><div class="line">${badge(g)}${icon('ChevronRight',17)}</div><h3>${esc(g.title)}</h3><div class="line"><span>${num(total(g))} / ${num(g.target)} ${esc(g.unit)}</span><b>${pct(total(g),g.target)}%</b></div>${meter(total(g),g.target)}<small>${total(g)>=g.target?'Goal achieved':g.due?'Due '+pretty(g.due):esc(g.area)}</small></button>`).join('')}</div>`
+}
+function rewardCards(){
+ return rewards().map(r=>`<section class="panel"><div class="line"><span class="badge a1">${icon('Gift')}</span><b>${r.claimed?'Claimed':r.value>=r.at?'Unlocked':'In progress'}</b></div><h3>${esc(r.title)}</h3><p>${esc(r.g.title)} · ${num(r.at)} ${esc(r.g.unit)}</p>${meter(r.value,r.at)}${r.value>=r.at?btn('claim',r.claimed?'Undo claim':'Claim reward','secondary',r.id):btn('detail',num(Math.round((r.at-r.value)*100)/100)+' '+esc(r.g.unit)+' to go '+icon('ArrowRight',16),'link',r.g.id)}</section>`).join('')
+}
+function winList(logs){
+ return logs.map(l=>`<div class="row">${badge(findGoal(l.goal))}<div class="grow"><strong>${esc(l.title)}</strong><small>${pretty(l.day)} · +${num(l.amount)} ${esc(findGoal(l.goal).unit)}</small></div>${btn('share',icon('Share2',18),'quiet',l.id,'Share this win')}${btn('undo',icon('RotateCcw',17),'quiet',l.id,'Undo this entry')}</div>`).join('')
+}
+function content(){
+ if(page==='Today')return hero()+`<div class="columns">${listActions()}<aside>${nextReward()}${chart()}</aside></div>`+(active().length?`<div class="line section"><h2>Active goals</h2>${link('Goals','View all')}</div>${goalCards(active().slice(0,3))}`:'');
+ const head=`<div class="line heading"><h1>${page}</h1>${newGoal()}</div>`;
+ if(page==='Goals')return head+(db.goals.length?goalCards([...active(),...db.goals.filter(g=>total(g)>=g.target)]):blank('Target','Your goals will live here','Set a target, choose a reward and plan your first action.'));
+ if(page==='Progress')return head+chart(range)+'<div class="section"><h2>Goal progress</h2></div>'+goalCards(db.goals);
+ if(page==='Rewards')return head+(rewards().length?'<div class="grid">'+rewardCards()+'</div>':blank('Gift','Plan your first reward','Set a reward on a goal to see it here.'));
+ return head+`<section class="panel"><h2>Wins so far</h2>${db.logs.length?winList(db.logs.slice().reverse()):blank('Trophy','Your first win awaits','Complete an action to record a victory.')}</section>`;
+}
+function render(){
+ document.title='Milestone · '+page;
+ $('nav').innerHTML=Object.entries(pages).map(([p,i])=>`<button data-go="${p}" ${page===p?'aria-current="page"':''}>${icon(i,18)}${p}</button>`).join('');
+ $('#tools').innerHTML=(mode==='demo'?btn('space','Demo mode','demo'):'')+btn('settings',icon('Settings',21),'quiet','','Settings');
+ app.innerHTML=(unsaved?'<p role="alert">Storage unavailable. Export a backup before leaving.</p>':'')+content()+`<footer>Browser storage only ${btn('settings','Manage data','link')}</footer>`;
+ if(page==='Today')landscape()
+}
+function dialog(title,html,submit,handler,extra=''){
+ modal.innerHTML=`<div class="line"><h2 id="dialogTitle">${esc(title)}</h2>${btn('close',icon('X'),'quiet','','Close')}</div><form>${html}<div id="error" role="alert"></div><div class="actions">${extra}${submit?`<button class="primary">${submit}</button>`:''}</div></form>`;
+ const form=modal.querySelector('form');
+ form.onsubmit=e=>{
+  e.preventDefault();
+  for(const input of form.querySelectorAll('input[required]'))if(!input.value.trim()){input.focus();return $('#error').textContent='Enter a value.'}
+  if(handler)handler(Object.fromEntries(new FormData(form)))
+ };
+ if(!modal.open)modal.showModal();
+ modal.scrollTop=0;
+}
+const field=(label,name,value='',attrs='required')=>`<label>${label}<input name="${name}" value="${esc(value)}" maxlength="100" ${attrs}></label>`;
+const numeric='type="number" step="0.01" min="0.01" max="999999999"';
+const select=(label,name,opts,value)=>`<label>${label}<select name="${name}">${opts.map(([k,v])=>`<option value="${esc(k)}" ${k===value?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`;
+function change(msg){
+ const valid=new Set(rewards().filter(r=>r.value>=r.at).map(r=>r.id));
+ db.claimed=db.claimed.filter(id=>valid.has(id));
+ save();modal.close();render();if(msg)notify(msg)
+}
+function confirmChange(title,message,action,fn){
+ dialog(title,'<p>'+esc(message)+'</p>',action,fn,btn('close','Cancel','secondary'))
+}
+function goalForm(g){
+ const final=g?.rewards.find(r=>r.at===g.target),mid=g?.rewards.find(r=>r.at!==g.target);
+ dialog(g?'Edit goal':'New goal',
+ field('Goal','title',g?.title,'required placeholder="Read 12 books"')+
+ field('Why it matters (optional)','why',g?.why,'placeholder="Make time for learning"')+
+ '<div class="pair">'+select('Life area','area',Object.keys(areas).map(k=>[k,k]),g?.area||'Personal')+field('Due date','due',g?.due,'type="date"')+'</div>'+
+ '<div class="pair">'+field('Target','target',g?.target,'required '+numeric)+field('Unit','unit',g?.unit||'sessions','required')+'</div>'+
+ field('Starting progress','start',g?.start||0,'type="number" min="0" step=".01" max="999999999" required')+
+ '<h3>Plan your rewards</h3><div class="pair">'+field('Milestone (optional)','mid',mid?.at,numeric)+field('Milestone reward','prize',mid?.title,'placeholder="Movie night"')+'</div>'+
+ field('Finish line reward','reward',final?.title,'placeholder="Dinner out"'),g?'Save goal':'Create goal',f=>{
+  const target=+f.target,start=+f.start;
+  if(start>target)return $('#error').textContent='Starting progress exceeds the target.';
+  if(!!f.mid!==!!f.prize.trim()||+f.mid>=target)return $('#error').textContent='Enter a milestone below the target and its reward, or clear both.';
+  const updated={id:g?.id||uid(),area:f.area,title:f.title.trim(),why:f.why,due:f.due,unit:f.unit.trim(),start,target,rewards:[]};
+  if(f.mid)updated.rewards.push({id:mid?.id||uid(),at:+f.mid,title:f.prize.trim()});
+  if(f.reward.trim())updated.rewards.push({id:final?.id||uid(),at:target,title:f.reward.trim()});
+  if(g)Object.assign(g,updated);else db.goals.unshift(updated);
+  change();detail(updated);
+ },g?btn('deleteGoal','Delete goal','danger',g.id):'')
+}
+function detail(g){
+ const pending=tasks().filter(t=>t.goal===g.id);
+ dialog(g.title,`<p>${esc(g.area)}${g.due?' · Due '+pretty(g.due):''}</p><p>${esc(g.why)}</p>
+ <div class="line"><b>${num(total(g))} / ${num(g.target)} ${esc(g.unit)}</b><b>${pct(total(g),g.target)}%</b></div>${meter(total(g),g.target)}
+ ${g.rewards.map(r=>`<p>${icon('Gift',16)} ${esc(r.title)} · ${num(r.at)} ${esc(g.unit)} ${total(g)>=r.at?'✓':''}</p>`).join('')}
+ <h3>Today</h3>${pending.map(t=>btn('task',esc(t.title)+(done(t)?' ✓':'')+icon('ChevronRight',15),'link',t.id)).join('')||'<p>No actions scheduled.</p>'}
+ ${entries(g).length?'<h3>Recent wins</h3>'+winList(entries(g).slice(-3).reverse()):''}`,null,null,btn('goal','Edit goal','secondary',g.id)+(total(g)<g.target?btn('addFor','Add action','primary',g.id):''))
+}
+function taskForm(t,id){
+ const g=findGoal(t?.goal||id)||active()[0];
+ if(!g)return goalForm();
+ if(t&&done(t))return dialog('Action complete','<h3>'+esc(t.title)+'</h3><p>'+esc(g.title)+'</p>','Undo completion',()=>undo(done(t)),btn('detail','View goal','secondary',g.id));
+ dialog(t?'Edit action':'Add action',select('Goal','goal',active().map(g=>[g.id,g.title]),g.id)+field('What will you finish?','title',t?.title,'placeholder="Read one chapter" required')+field('Progress added on completion','amount',t?.amount||1,numeric+' required')+'<small id="unit"></small>'+select('Schedule','repeat',[['once','Once, starting today'],['daily','Every day']],t?.repeat?'daily':'once'),t?'Save action':'Add action',f=>{
+  const updated={id:t?.id||uid(),title:f.title.trim(),amount:+f.amount,goal:f.goal,day:today,repeat:f.repeat==='daily'};
+  if(t)Object.assign(t,updated);else db.tasks.unshift(updated);
+  page='Today';change(t?'Action updated':'Action added to Today')
+ },t?btn('deleteTask','Delete action','danger',t.id):'');
+ const selected=$('dialog select[name=goal]');
+ selected.onchange=()=>$('#unit').textContent=findGoal(selected.value).unit;
+ selected.onchange()
+}
+function undo(l){
+ db.logs=db.logs.filter(v=>v.id!==l.id);change('Progress updated')
+}
+function toggle(t){
+ if(done(t))return undo(done(t));
+ const g=findGoal(t.goal),before=total(g);
+ const log={id:uid(),task:t.id,goal:t.goal,amount:t.amount,title:t.title,day:today};
+ db.logs.push(log);
+ const unlocked=g.rewards.filter(r=>r.at>before&&r.at<=total(g));
+ change();
+ if(unlocked.length||total(g)>=g.target){
+  dialog(total(g)>=g.target?'Goal achieved!':'Milestone reached!',`<div class="celebrate">${icon('Trophy',45)}<h3>${esc(g.title)}</h3><p>${num(total(g))} ${esc(g.unit)} completed</p>${unlocked.map(r=>'<h3>Unlocked · '+esc(r.title)+'</h3>').join('')}</div>`,null,null,btn('share','Share win','secondary',log.id)+(unlocked.length?btn('rewards','View rewards','primary'):btn('close','Done','primary')))
+ }else notify('Nice work! +'+num(t.amount)+' '+g.unit+' toward '+g.title)
+}
+function settings(){
+ dialog('Settings',field('Your first name (optional)','name',db.name,'placeholder="Your name"')+
+ '<h3>'+ (mode==='demo'?'Demo mode':'Personal space')+'</h3><p>Your two spaces keep separate goals. Data stays in this browser. Export a backup before switching computers or clearing site data.</p>'+
+ btn('space',mode==='demo'?'Open personal space':'Explore demo','secondary')+
+ '<div class="pair">'+btn('export',icon('Download',16)+'Export','secondary')+btn('import',icon('Upload',16)+'Import','secondary')+'</div>','Save settings',f=>{db.name=f.name.trim();change('Settings saved')})
+}
+function backup(){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='milestone-'+mode+'-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+function validate(data){
+ const id=x=>typeof x==='string'&&/^[a-z0-9_-]{1,60}$/i.test(x);
+ const str=x=>typeof x==='string'&&x.length<=250;
+ const pos=x=>Number.isFinite(x)&&x>0&&x<=999999999;
+ const day=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x));
+ const arr=a=>Array.isArray(a)&&a.length<=30000;
+ const unique=a=>new Set(a.map(x=>x.id)).size===a.length;
+ if(!data||!str(data.name)||![data.goals,data.tasks,data.logs,data.claimed].every(arr))return false;
+ const goals=new Set(data.goals.map(g=>g.id));
+ return data.goals.every(g=>id(g.id)&&str(g.title)&&str(g.why)&&Object.hasOwn(areas,g.area)&&str(g.unit)&&pos(g.target)&&(g.start===0||pos(g.start))&&(!g.due||day(g.due))&&arr(g.rewards)&&g.rewards.length<=2&&g.rewards.every(r=>id(r.id)&&pos(r.at)&&str(r.title)))&&
+ [...data.tasks,...data.logs].every(t=>id(t.id)&&goals.has(t.goal)&&str(t.title)&&pos(t.amount)&&day(t.day))&&data.tasks.every(t=>typeof t.repeat==='boolean')&&data.logs.every(l=>id(l.task))&&data.claimed.every(id)&&[data.goals,data.tasks,data.logs,data.goals.flatMap(g=>g.rewards)].every(unique)
+}
+$('#upload').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+  if(file.size>5000000)throw Error();
+  const data=JSON.parse(await file.text());if(!validate(data))throw Error();
+  confirmChange('Restore backup?',`Replace the current ${mode} space with ${data.goals.length} goals and ${data.logs.length} wins from this backup?`,'Restore',()=>{db=data;page='Today';change('Backup restored')})
+ }catch{dialog('Invalid backup','<p>Select a Milestone JSON export under 5 MB. Nothing was changed.</p>')}
+};
+function navigate(p){modal.close();page=p;render();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go)return navigate(b.dataset.go);
+ const id=b.dataset.id,g=findGoal(id),t=db.tasks.find(x=>x.id===id),l=db.logs.find(x=>x.id===id);
+ switch(b.dataset.act){
+  case 'close':modal.close();break;
+  case 'settings':settings();break;
+  case 'space':modal.close();load(mode==='demo'?'personal':'demo');notify(mode==='demo'?'Exploring demo goals':'Personal space · Demo goals are kept separately');break;
+  case 'range':range=range===7?30:7;render();break;
+  case 'goal':goalForm(g);break;
+  case 'detail':detail(g);break;
+  case 'task':taskForm(t);break;
+  case 'addFor':taskForm(null,id);break;
+  case 'toggle':toggle(t);break;
+  case 'deleteGoal':confirmChange('Delete goal?','This removes the goal, all of its actions, history and rewards.','Delete',()=>{
+   db.goals=db.goals.filter(v=>v!==g);db.tasks=db.tasks.filter(v=>v.goal!==id);db.logs=db.logs.filter(v=>v.goal!==id);change('Goal removed')
+  });break;
+  case 'deleteTask':confirmChange('Remove action?','Past completions will be kept.','Remove',()=>{db.tasks=db.tasks.filter(v=>v!==t);change('Action removed')});break;
+  case 'undo':confirmChange('Undo this win?',l.title+' will be removed from progress. Rewards may lock again.','Undo',()=>undo(l));break;
+  case 'rewards':navigate('Rewards');break;
+  case 'claim':if(db.claimed.includes(id)){db.claimed=db.claimed.filter(v=>v!==id);change('Claim undone')}else{db.claimed.push(id);change('Reward claimed. Enjoy it!')}break;
+  case 'export':backup();break;
+  case 'import':$('#upload').click();break;
+  case 'share':{
+   const goal=findGoal(l.goal);
+   dialog('Share a win',`<p>Copy this message to send to a supporter.</p><textarea rows="4" aria-label="Win message">${esc('I just completed “'+l.title+'” toward my goal “'+goal.title+'”. I’m at '+num(total(goal))+' of '+num(goal.target)+' '+goal.unit+'!')}</textarea>`,null,null,btn('copy',icon('Copy',17)+'Copy message','primary'));break
+  }
+  case 'copy':{
+   const text=$('textarea');text.select();
+   try{navigator.clipboard.writeText(text.value).then(()=>{modal.close();notify('Message copied')}).catch(()=>$('#error').textContent='Use Ctrl+C to copy the selected text.')}catch{$('#error').textContent='Use Ctrl+C to copy the selected text.'}break
+  }
+ }
+});
+function refreshDate(){if(today!==date()&&!modal.open){today=date();render()}}
+document.addEventListener('visibilitychange',refreshDate);
+setInterval(refreshDate,30000);
+let initial='demo';
+try{if(localStorage.getItem(key+'space')==='personal')initial='personal'}catch{}
+load(initial);
+
+</script>
+</body>
+</html>
