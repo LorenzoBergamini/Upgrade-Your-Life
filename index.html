@@ -179,6 +179,27 @@ form input[type=date]{min-height:45px}
  .line{gap:6px}
  footer{font-size:12px}
 }
+.advice{background:#eef4eb;border-color:#dfe9da}
+.advice h3,.advice p,.advice .link,.habitNote{margin-top:12px}
+.guidance{background:#eef4eb;padding:14px;border-radius:10px;color:var(--ink)}
+.choices{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.habitNote{font-size:14px;margin-bottom:5px}
+fieldset{min-width:0;padding:0;border:0;margin:0}
+legend{font-weight:600;font-size:13px;margin:0 0 8px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.week label{position:relative;cursor:pointer}
+.week input{opacity:0;position:absolute;width:100%;height:100%;inset:0;cursor:pointer;margin:0}
+.week span{display:grid;place-items:center;min-height:44px;border-radius:8px;background:#f2f3ef;color:#505c54;font-size:12px}
+.week input:checked+span{background:var(--teal);color:white}
+.week input:focus-visible+span{outline:2px solid #b66a12}
+form>.link{justify-self:start}
+nav{gap:clamp(12px,2vw,26px)}
+@media(max-width:1060px){nav button{font-size:13px;gap:5px}nav{gap:14px}.demo{font-size:12px;padding:6px 9px}}
+@media(min-width:841px) and (max-width:990px){nav button svg{display:none}}
+@media(max-width:640px){nav{gap:2px}nav button{font-size:11px;gap:2px}.brand{font-size:21px;gap:4px}.brand svg{width:30px}.top{gap:0}.demo{max-width:110px}.week span{font-size:11px}.week{gap:2px}}
+@media(max-width:370px){.brand{font-size:18px}.brand svg{width:25px}.demo{font-size:11px;max-width:90px}#tools{gap:4px}}
+.demoLabel{font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;background:#fff9;padding:3px 8px;border-radius:18px}
+@media(max-width:400px){.day{font-size:12px;gap:5px}.demoLabel{font-size:10px}}
 </style>
 </head>
 <body>
@@ -274,7 +295,7 @@ SOFTWARE.
 const icons={"Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","Target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","ChartNoAxesColumn":"<path d=\"M5 21v-6\"/><path d=\"M12 21V3\"/><path d=\"M19 21V9\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","Gift":"<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CodeXml":"<path d=\"m18 16 4-4-4-4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"m14.5 4-5 16\"/>","Dumbbell":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","Music":"<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","Leaf":"<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>","Briefcase":"<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","Coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","Flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Medal":"<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\"/><path d=\"M11 12 5.12 2.2\"/><path d=\"m13 12 5.88-9.8\"/><path d=\"M8 7h8\"/><circle cx=\"12\" cy=\"17\" r=\"5\"/><path d=\"M12 18v-2h-.5\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","Mountain":"<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>","Bike":"<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>","Brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5\"/><path d=\"M17.997 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.464\"/><path d=\"M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.464\"/><path d=\"M6.003 5.125a4 4 0 0 0-2.526 5.77\"/>","Palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Smile":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\"/><line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","FolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","Flower2":"<path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M12 10v12\"/><path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z\"/><path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z\"/>","Star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","GraduationCap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","CircleEllipsis":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M17 12h.01\"/><path d=\"M12 12h.01\"/><path d=\"M7 12h.01\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>"};
 'use strict';
 const $ = q=>document.querySelector(q), modal=$('dialog'), app=$('#app');
-const pages={Today:'Sun',Goals:'Target',Progress:'ChartNoAxesColumn',Victories:'Trophy',Rewards:'Gift'};
+const pages={Today:'Sun',Goals:'Target',Habits:'Leaf',Progress:'ChartNoAxesColumn',History:'NotebookPen',Rewards:'Gift'};
 const areas={Fitness:'Footprints',Learning:'BookOpen',Career:'Briefcase',Wellbeing:'Flower2',Creativity:'Palette',Finance:'Wallet',Relationships:'Heart',Personal:'Mountain'};
 const icon=(name,s=19)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.Target}</svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -298,6 +319,8 @@ function sample(){
  task('book','Finish my current book',1);task('app','Build the settings screen',1);task('music','Learn a new song',1);task('run','Go for a 5 km run',5);task('mind','Meditate for 10 minutes',1);
  const log=(id,n)=>{let task=out.tasks.find(t=>t.id===id);out.logs.push({...task,id:uid(),task:id,day:date(n)})};
  [['mind','run'],['book','app','mind'],['music'],['app','run','mind','book'],['mind','music'],['run','mind','music'],['run','mind']].forEach((ids,i)=>ids.forEach(id=>log(id,i-6)));
+ const routine=out.goals.find(g=>g.id==='mind');
+ routine.days=[1,2,3,4,5,6,0];routine.title='Meditate for 10 minutes';routine.why='Before work';routine.target=null;routine.rewards=[];routine.start=0;
  return out;
 }
 function notify(msg){
@@ -307,23 +330,71 @@ function save(){
  workspaces[mode]=db;
  try{localStorage.setItem(key+mode,JSON.stringify(db));localStorage.setItem(key+'space',mode);unsaved=false}
  catch{unsaved=true}
+ try{if(location.protocol==='https:')document.cookie='milestone_space='+mode+'; Max-Age=31536000; Path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax; Secure'}catch{}
 }
 function load(space){
  mode=space;let raw;
  try{raw=localStorage.getItem(key+mode)}catch{}
- db=workspaces[mode]|| (raw?JSON.parse(raw):mode==='demo'?sample():empty());
+ db=raw?JSON.parse(raw):(workspaces[mode]||(mode==='demo'?sample():empty()));
  save();page='Today';render();
 }
 const findGoal=id=>db.goals.find(g=>g.id===id);
 const entries=g=>db.logs.filter(l=>l.goal===g.id);
 const total=g=>Math.round(entries(g).reduce((s,l)=>s+l.amount,g.start)*100)/100;
 const pct=(value,target)=>Math.min(100,Math.floor(value*100/target+1e-8));
-const active=()=>db.goals.filter(g=>total(g)<g.target);
+const week=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const weekday=d=>new Date(d+'T12:00:00').getDay();
+const plan=g=>g.days.length===7?'Every day':g.days.map(i=>week[i]).join(' · ');
+const goalList=()=>db.goals.filter(g=>!g.days);
+const habitList=()=>db.goals.filter(g=>g.days);
+const newHabit=()=>btn('habit',icon('Plus',17)+'New habit','primary');
+const unit=(g,n)=>esc(n===1&&/^(books|features|songs|days|sessions|pages|hours|minutes|steps|times)$/i.test(g.unit)?g.unit.slice(0,-1):g.unit);
+function areaField(g){
+ const all=[...new Set([...Object.keys(areas),...db.goals.map(x=>x.area)])];
+ return field('Life area', 'area',g?.area||'Personal','required list="areas"')+'<datalist id="areas">'+all.map(a=>'<option value="'+esc(a)+'"></option>').join('')+'</datalist>'
+}
+function guide(g){
+ const remaining=Math.round((g.target-total(g))*100)/100;
+ if(remaining<=0)return 'Target reached. Take a moment to reflect on what worked.';
+ const days=1+(Date.parse(g.due)-Date.parse(today))/86400000;
+ if(!g.due)return 'Choose a small action that brings you closer to your target.';
+ if(days<1)return 'Your due date has passed. Review your target or choose a new date.';
+ if(days===1)return 'Due today. '+num(remaining)+' '+unit(g,remaining)+' left.';
+ const pace=Math.ceil(remaining*100/days)/100;
+ return num(remaining)+' '+unit(g,remaining)+' left in '+days+' days. Aim for about '+num(pace)+' '+unit(g,pace)+' a day.'
+}
+function suggestion(){
+ const g=active().sort((a,b)=>(a.due||'z').localeCompare(b.due||'z'))[0];
+ const t=tasks().find(t=>!done(t));
+ const title=g?esc(g.title):t?esc(t.title):db.goals.length?'Time to reflect':'Pick one small step';
+ const hint=g?guide(g):t?'Choose a time today when you can do this without rushing.':db.goals.length?'Review the past week. Which actions made a difference?':'Set a goal with a finish line, or choose a habit to practice on specific days.';
+ return `<section class="panel advice"><div class="eyebrow">${icon('Leaf')} Next step</div><h3>${title}</h3><p>${hint}</p>${g?btn('detail','Review goal '+icon('ArrowRight',16),'link',g.id):link(t?'Habits':db.goals.length?'Progress':'Goals',t?'See habits':db.goals.length?'Review progress':'See goals')}</section>`
+}
+function habitForm(g){
+ dialog(g?'Edit habit':'New habit',field('What will you do?','title',g?.title,'placeholder="Take a walk after lunch" required')+areaField(g)+field('What will remind you? (optional)','why',g?.why,'placeholder="When I put away my plate"')+
+ '<fieldset><legend>On which days?</legend><div class="week">'+[1,2,3,4,5,6,0].map(i=>`<label><input type="checkbox" name="weekday" value="${i}" ${!g||g.days.includes(i)?'checked':''}><span>${week[i]}</span></label>`).join('')+'</div></fieldset><p>On these days, your habit will appear in Today. You can change the schedule anytime.</p>',g?'Save habit':'Create habit',f=>{
+ const days=[...modal.querySelectorAll('[name=weekday]:checked')].map(e=>Number(e.value));
+ if(!days.length)return $('#error').textContent='Choose at least one day.';
+ const habit={id:g?.id||uid(),days,area:f.area.trim(),why:f.why.trim(),title:f.title.trim(),start:0,due:'',unit:'days',target:null,rewards:[]};
+ if(g){Object.assign(g,habit);db.tasks.find(t=>t.goal===g.id).title=habit.title}
+ else{db.goals.push(habit);db.tasks.push({id:uid(),goal:habit.id,day:today,title:habit.title,amount:1,repeat:true})}
+ page='Habits';change(g?'Habit updated':'Habit added')
+ },g?btn('deleteGoal','Delete habit','danger',g.id):'')
+}
+function habits(){
+ return '<div class="line heading"><h1>Habits</h1>'+newHabit()+'</div>'+(habitList().length?'<div class="grid">'+habitList().map(g=>{
+ const task=db.tasks.find(t=>t.goal===g.id),logged=done(task);
+ const recent=entries(g).filter(l=>l.day>=date(-6)&&l.day<=today).length;
+ return `<section class="panel"><div class="line">${badge(g)}${btn('habit',icon('Pencil',18),'quiet',g.id,'Edit habit')}</div><h3>${esc(g.title)}</h3><p>${esc(g.area)} · ${plan(g)}</p><p>${esc(g.why)}</p><div class="habitNote">${recent} of the last 7 days · ${entries(g).length} total</div>${logged||g.days.includes(weekday(today))?btn('toggle',logged?'Undo today':'Mark done today','secondary',task.id):'<small>Rest day</small>'}</section>`
+ }).join('')+'</div>':blank('Leaf','Choose a routine','Start with something small. Pick when to do it, then check it off in Today.'))
+}
+
+const active=()=>goalList().filter(g=>total(g)<g.target);
 const done=t=>db.logs.find(l=>l.task===t.id&&l.day===today);
-const tasks=()=>db.tasks.filter(t=>done(t)||(t.day<=today&&(t.repeat||!db.logs.some(l=>l.task===t.id))&&total(findGoal(t.goal))<findGoal(t.goal).target));
-const rewards=()=>db.goals.flatMap(g=>g.rewards.map(r=>({...r,g,value:total(g),claimed:db.claimed.includes(r.id)})));
+const tasks=()=>db.tasks.filter(t=>done(t)||(t.day<=today&&(t.repeat||!db.logs.some(l=>l.task===t.id))&&(findGoal(t.goal).days?findGoal(t.goal).days.includes(weekday(today)):total(findGoal(t.goal))<findGoal(t.goal).target)));
+const rewards=()=>db.goals.flatMap(g=>g.rewards.filter(r=>r.title).map(r=>({...r,g,value:total(g),claimed:db.claimed.includes(r.id)})));
 const meter=(x,y)=>`<div class="meter" role="progressbar" aria-label="Progress" aria-valuenow="${pct(x,y)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct(x,y)}%"></i></div>`;
-const badge=g=>`<span class="badge a${Object.keys(areas).indexOf(g.area)}">${icon(areas[g.area],21)}</span>`;
+const badge=g=>`<span class="badge a${Object.keys(areas).indexOf(g.area)}">${icon(Object.hasOwn(areas,g.area)?areas[g.area]:'Target',21)}</span>`;
 const btn=(action,body,cls='',id='',label='')=>`<button type="button" class="${cls}" data-act="${action}" data-id="${esc(id)}" ${label?'aria-label="'+esc(label)+'" title="'+esc(label)+'"':''}>${body}</button>`;
 const link=(p,title)=>`<button data-go="${p}" class="link">${title} ${icon('ArrowRight',16)}</button>`;
 const blank=(symbol,heading,text,button='')=>`<div class="empty">${icon(symbol,30)}<h3>${heading}</h3><p>${text}</p>${button}</div>`;
@@ -347,7 +418,7 @@ function landscape(){
 }
 function hero(){
  const list=tasks(),n=list.filter(done).length,h=new Date().getHours();
- return `<section class="hero"><div id="hills"></div><div class="welcome"><div class="day">${icon('CalendarDays',16)}${pretty(today,true)}</div>
+ return `<section class="hero"><div id="hills"></div><div class="welcome"><div class="day">${icon('CalendarDays',16)}${pretty(today,true)}${mode==='demo'?'<span class="demoLabel">Demo</span>':''}</div>
  <h1>Good ${h<12?'morning':h<18?'afternoon':'evening'}${db.name?', '+esc(db.name):''}.</h1>
  ${list.length?`<div class="line"><strong>${n} of ${list.length} actions complete</strong><b>${pct(n,list.length)}%</b></div>${meter(n,list.length)}`:'<p>What would you like to achieve today?</p>'}</div></section>`
 }
@@ -357,9 +428,9 @@ function listActions(){
  ${list.length?list.map(t=>{
   const g=findGoal(t.goal),checked=!!done(t);
   return `<div class="row ${checked?'checked':''}">${btn('toggle',`<span>${checked?icon('Check',16):''}</span>`,'check',t.id,(checked?'Undo ':'Complete ')+t.title)}
-  ${badge(g)}<button data-act="task" data-id="${t.id}" class="left grow"><strong>${esc(t.title)}</strong><small>${esc(g.title)}</small></button>
-  <span class="quantity">+${num(t.amount)} ${esc(g.unit)}</span>${btn('task',icon('ChevronRight',16),'quiet',t.id,'Action details')}</div>`
- }).join(''):blank('Sun',active().length?'Plan a small win':'Start with one goal',active().length?'Add a clear action you can finish today.':'Pick a target and a reward you’ll look forward to.',active().length?'':newGoal())}</section>`
+  ${badge(g)}<button data-act="task" data-id="${t.id}" class="left grow"><strong>${esc(t.title)}</strong><small>${g.days?'Habit · '+esc(g.why||g.area):esc(g.title)}</small></button>
+  <span class="quantity">${g.days?'Habit':num(t.amount)+' '+unit(g,t.amount)}</span>${btn('task',icon('ChevronRight',16),'quiet',t.id,'Action details')}</div>`
+ }).join(''):blank('Sun',active().length?'Plan a small step':habitList().length?'Nothing scheduled today':'Start with a goal or habit',active().length?'Add a clear action you can finish today.':'What would you like to work on?',active().length?'':'<div class="choices">'+newGoal()+newHabit()+'</div>')}</section>`
 }
 const cup=`<svg viewBox="0 0 140 120" width="120" height="102" aria-hidden="true">
 <ellipse cx="70" cy="97" rx="55" ry="8" fill="#ecd3ac"/>
@@ -372,6 +443,7 @@ const cup=`<svg viewBox="0 0 140 120" width="120" height="102" aria-hidden="true
 <path fill="#995125" d="m21 28 2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM111 12l3 9 8 2-8 3-3 9-2-9-9-3 9-2Z"/></svg>`;
 function nextReward(){
  const r=rewards().filter(r=>!r.claimed).sort((a,b)=>Math.min(1,b.value/b.at)-Math.min(1,a.value/a.at))[0];
+ if(!r)return suggestion();
  return `<section class="panel prize"><div class="line"><div class="eyebrow">${icon('Gift',18)}${r&&r.value>=r.at?'Reward unlocked':'Next reward'}</div>${btn('rewards',icon('ArrowRight',19),'quiet','','View rewards')}</div>
  ${r?`<button class="rewardBody left" data-go="Rewards"><div class="grow"><h2>${esc(r.title)}</h2><p>${esc(r.g.title)}</p></div>${r.g.id==='book'&&r.id==='booka'?cup:icon('Gift',50)}</button>
  ${meter(r.value,r.at)}<div class="line"><span>${num(r.value)} / ${num(r.at)} ${esc(r.g.unit)}</span><b>${pct(r.value,r.at)}%</b></div>`:'<h3>No pending rewards</h3><p>Choose a reward when you create or edit a goal.</p>'}</section>`
@@ -392,17 +464,18 @@ function winList(logs){
  return logs.map(l=>`<div class="row">${badge(findGoal(l.goal))}<div class="grow"><strong>${esc(l.title)}</strong><small>${pretty(l.day)} · +${num(l.amount)} ${esc(findGoal(l.goal).unit)}</small></div>${btn('share',icon('Share2',18),'quiet',l.id,'Share this win')}${btn('undo',icon('RotateCcw',17),'quiet',l.id,'Undo this entry')}</div>`).join('')
 }
 function content(){
+ if(page==='Habits')return habits();
  if(page==='Today')return hero()+`<div class="columns">${listActions()}<aside>${nextReward()}${chart()}</aside></div>`+(active().length?`<div class="line section"><h2>Active goals</h2>${link('Goals','View all')}</div>${goalCards(active().slice(0,3))}`:'');
  const head=`<div class="line heading"><h1>${page}</h1>${newGoal()}</div>`;
- if(page==='Goals')return head+(db.goals.length?goalCards([...active(),...db.goals.filter(g=>total(g)>=g.target)]):blank('Target','Your goals will live here','Set a target, choose a reward and plan your first action.'));
- if(page==='Progress')return head+chart(range)+'<div class="section"><h2>Goal progress</h2></div>'+goalCards(db.goals);
+ if(page==='Goals')return head+(goalList().length?goalCards([...active(),...goalList().filter(g=>total(g)>=g.target)]):blank('Target','Your goals will live here','Set a target, choose a reward and plan your first action.'));
+ if(page==='Progress')return head+chart(range)+'<div class="section"><h2>Goal progress</h2></div>'+goalCards(goalList());
  if(page==='Rewards')return head+(rewards().length?'<div class="grid">'+rewardCards()+'</div>':blank('Gift','Plan your first reward','Set a reward on a goal to see it here.'));
  return head+`<section class="panel"><h2>Wins so far</h2>${db.logs.length?winList(db.logs.slice().reverse()):blank('Trophy','Your first win awaits','Complete an action to record a victory.')}</section>`;
 }
 function render(){
  document.title='Milestone · '+page;
  $('nav').innerHTML=Object.entries(pages).map(([p,i])=>`<button data-go="${p}" ${page===p?'aria-current="page"':''}>${icon(i,18)}${p}</button>`).join('');
- $('#tools').innerHTML=(mode==='demo'?btn('space','Demo mode','demo'):'')+btn('settings',icon('Settings',21),'quiet','','Settings');
+ $('#tools').innerHTML=(mode==='demo'?btn('space','Use my own goals','demo'):'')+btn('settings',icon('Settings',21),'quiet','','Settings');
  app.innerHTML=(unsaved?'<p role="alert">Storage unavailable. Export a backup before leaving.</p>':'')+content()+`<footer>Browser storage only ${btn('settings','Manage data','link')}</footer>`;
  if(page==='Today')landscape()
 }
@@ -433,15 +506,15 @@ function goalForm(g){
  dialog(g?'Edit goal':'New goal',
  field('Goal','title',g?.title,'required placeholder="Read 12 books"')+
  field('Why it matters (optional)','why',g?.why,'placeholder="Make time for learning"')+
- '<div class="pair">'+select('Life area','area',Object.keys(areas).map(k=>[k,k]),g?.area||'Personal')+field('Due date','due',g?.due,'type="date"')+'</div>'+
+ '<div class="pair">'+areaField(g)+field('Due date','due',g?.due,'type="date"')+'</div>'+
  '<div class="pair">'+field('Target','target',g?.target,'required '+numeric)+field('Unit','unit',g?.unit||'sessions','required')+'</div>'+
  field('Starting progress','start',g?.start||0,'type="number" min="0" step=".01" max="999999999" required')+
- '<h3>Plan your rewards</h3><div class="pair">'+field('Milestone (optional)','mid',mid?.at,numeric)+field('Milestone reward','prize',mid?.title,'placeholder="Movie night"')+'</div>'+
+ '<h3>Rewards (optional)</h3><div class="pair">'+field('Milestone (optional)','mid',mid?.at,numeric)+field('Milestone reward','prize',mid?.title,'placeholder="Movie night"')+'</div>'+
  field('Finish line reward','reward',final?.title,'placeholder="Dinner out"'),g?'Save goal':'Create goal',f=>{
   const target=+f.target,start=+f.start;
   if(start>target)return $('#error').textContent='Starting progress exceeds the target.';
-  if(!!f.mid!==!!f.prize.trim()||+f.mid>=target)return $('#error').textContent='Enter a milestone below the target and its reward, or clear both.';
-  const updated={id:g?.id||uid(),area:f.area,title:f.title.trim(),why:f.why,due:f.due,unit:f.unit.trim(),start,target,rewards:[]};
+  if((!f.mid&&f.prize.trim())||+f.mid>=target)return $('#error').textContent='Choose a milestone smaller than the target, or clear both fields.';
+  const updated={id:g?.id||uid(),area:f.area.trim(),title:f.title.trim(),why:f.why,due:f.due,unit:f.unit.trim(),start,target,rewards:[]};
   if(f.mid)updated.rewards.push({id:mid?.id||uid(),at:+f.mid,title:f.prize.trim()});
   if(f.reward.trim())updated.rewards.push({id:final?.id||uid(),at:target,title:f.reward.trim()});
   if(g)Object.assign(g,updated);else db.goals.unshift(updated);
@@ -452,13 +525,14 @@ function detail(g){
  const pending=tasks().filter(t=>t.goal===g.id);
  dialog(g.title,`<p>${esc(g.area)}${g.due?' · Due '+pretty(g.due):''}</p><p>${esc(g.why)}</p>
  <div class="line"><b>${num(total(g))} / ${num(g.target)} ${esc(g.unit)}</b><b>${pct(total(g),g.target)}%</b></div>${meter(total(g),g.target)}
- ${g.rewards.map(r=>`<p>${icon('Gift',16)} ${esc(r.title)} · ${num(r.at)} ${esc(g.unit)} ${total(g)>=r.at?'✓':''}</p>`).join('')}
- <h3>Today</h3>${pending.map(t=>btn('task',esc(t.title)+(done(t)?' ✓':'')+icon('ChevronRight',15),'link',t.id)).join('')||'<p>No actions scheduled.</p>'}
+ ${g.rewards.map(r=>`<p>${icon(r.title?'Gift':'Flag',16)} ${esc(r.title||'Milestone')} · ${num(r.at)} ${esc(g.unit)} ${total(g)>=r.at?'✓':''}</p>`).join('')}
+ <p class="guidance">${guide(g)}</p><h3>Today</h3>${pending.map(t=>btn('task',esc(t.title)+(done(t)?' ✓':'')+icon('ChevronRight',15),'link',t.id)).join('')||'<p>No actions scheduled.</p>'}
  ${entries(g).length?'<h3>Recent wins</h3>'+winList(entries(g).slice(-3).reverse()):''}`,null,null,btn('goal','Edit goal','secondary',g.id)+(total(g)<g.target?btn('addFor','Add action','primary',g.id):''))
 }
 function taskForm(t,id){
  const g=findGoal(t?.goal||id)||active()[0];
  if(!g)return goalForm();
+ if(g.days)return habitForm(g);
  if(t&&done(t))return dialog('Action complete','<h3>'+esc(t.title)+'</h3><p>'+esc(g.title)+'</p>','Undo completion',()=>undo(done(t)),btn('detail','View goal','secondary',g.id));
  dialog(t?'Edit action':'Add action',select('Goal','goal',active().map(g=>[g.id,g.title]),g.id)+field('What will you finish?','title',t?.title,'placeholder="Read one chapter" required')+field('Progress added on completion','amount',t?.amount||1,numeric+' required')+'<small id="unit"></small>'+select('Schedule','repeat',[['once','Once, starting today'],['daily','Every day']],t?.repeat?'daily':'once'),t?'Save action':'Add action',f=>{
   const updated={id:t?.id||uid(),title:f.title.trim(),amount:+f.amount,goal:f.goal,day:today,repeat:f.repeat==='daily'};
@@ -477,17 +551,18 @@ function toggle(t){
  const g=findGoal(t.goal),before=total(g);
  const log={id:uid(),task:t.id,goal:t.goal,amount:t.amount,title:t.title,day:today};
  db.logs.push(log);
+ if(g.days)return change('Habit recorded for today');
  const unlocked=g.rewards.filter(r=>r.at>before&&r.at<=total(g));
  change();
  if(unlocked.length||total(g)>=g.target){
-  dialog(total(g)>=g.target?'Goal achieved!':'Milestone reached!',`<div class="celebrate">${icon('Trophy',45)}<h3>${esc(g.title)}</h3><p>${num(total(g))} ${esc(g.unit)} completed</p>${unlocked.map(r=>'<h3>Unlocked · '+esc(r.title)+'</h3>').join('')}</div>`,null,null,btn('share','Share win','secondary',log.id)+(unlocked.length?btn('rewards','View rewards','primary'):btn('close','Done','primary')))
- }else notify('Nice work! +'+num(t.amount)+' '+g.unit+' toward '+g.title)
+  dialog(total(g)>=g.target?'Goal achieved!':'Milestone reached!',`<div class="celebrate">${icon('CircleCheck',45)}<h3>${esc(g.title)}</h3><p>${num(total(g))} ${esc(g.unit)} completed</p>${unlocked.filter(r=>r.title).map(r=>'<h3>Unlocked · '+esc(r.title)+'</h3>').join('')}</div>`,null,null,btn('share','Share win','secondary',log.id)+(unlocked.some(r=>r.title)?btn('rewards','View rewards','primary'):btn('close','Done','primary')))
+ }else notify('Action recorded · '+num(total(g))+' of '+num(g.target)+' '+g.unit)
 }
 function settings(){
  dialog('Settings',field('Your first name (optional)','name',db.name,'placeholder="Your name"')+
- '<h3>'+ (mode==='demo'?'Demo mode':'Personal space')+'</h3><p>Your two spaces keep separate goals. Data stays in this browser. Export a backup before switching computers or clearing site data.</p>'+
+ '<h3>'+ (mode==='demo'?'Demo mode':'Personal space')+'</h3><p>Your two spaces keep separate goals. Data stays in this browser. Back up this space before switching computers or clearing site data. Your local JSON file includes all your history.</p>'+
  btn('space',mode==='demo'?'Open personal space':'Explore demo','secondary')+
- '<div class="pair">'+btn('export',icon('Download',16)+'Export','secondary')+btn('import',icon('Upload',16)+'Import','secondary')+'</div>','Save settings',f=>{db.name=f.name.trim();change('Settings saved')})
+ '<div class="pair">'+btn('export',icon('Download',16)+'Save backup','secondary')+btn('import',icon('Upload',16)+'Restore backup','secondary')+'</div>','Save settings',f=>{db.name=f.name.trim();change('Settings saved')})
 }
 function backup(){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='milestone-'+mode+'-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
@@ -501,7 +576,7 @@ function validate(data){
  const unique=a=>new Set(a.map(x=>x.id)).size===a.length;
  if(!data||!str(data.name)||![data.goals,data.tasks,data.logs,data.claimed].every(arr))return false;
  const goals=new Set(data.goals.map(g=>g.id));
- return data.goals.every(g=>id(g.id)&&str(g.title)&&str(g.why)&&Object.hasOwn(areas,g.area)&&str(g.unit)&&pos(g.target)&&(g.start===0||pos(g.start))&&(!g.due||day(g.due))&&arr(g.rewards)&&g.rewards.length<=2&&g.rewards.every(r=>id(r.id)&&pos(r.at)&&str(r.title)))&&
+ return data.goals.every(g=>id(g.id)&&str(g.title)&&str(g.why)&&str(g.area)&&str(g.unit)&&(g.days===undefined?pos(g.target):Array.isArray(g.days)&&g.days.length>0&&g.days.length<=7&&g.days.every(n=>Number.isInteger(n)&&n>=0&&n<=6)&&data.tasks.filter(t=>t.goal===g.id).length===1)&&(g.start===0||pos(g.start))&&(!g.due||day(g.due))&&arr(g.rewards)&&g.rewards.length<=2&&g.rewards.every(r=>id(r.id)&&pos(r.at)&&str(r.title)))&&
  [...data.tasks,...data.logs].every(t=>id(t.id)&&goals.has(t.goal)&&str(t.title)&&pos(t.amount)&&day(t.day))&&data.tasks.every(t=>typeof t.repeat==='boolean')&&data.logs.every(l=>id(l.task))&&data.claimed.every(id)&&[data.goals,data.tasks,data.logs,data.goals.flatMap(g=>g.rewards)].every(unique)
 }
 $('#upload').onchange=async e=>{
@@ -509,7 +584,14 @@ $('#upload').onchange=async e=>{
  try{
   if(file.size>5000000)throw Error();
   const data=JSON.parse(await file.text());if(!validate(data))throw Error();
-  confirmChange('Restore backup?',`Replace the current ${mode} space with ${data.goals.length} goals and ${data.logs.length} wins from this backup?`,'Restore',()=>{db=data;page='Today';change('Backup restored')})
+  const destination=mode;
+  confirmChange('Restore backup?',`Replace the current ${mode} space with ${data.goals.length} goals and ${data.logs.length} wins from this backup?`,'Restore',()=>{
+   try{
+    if(mode!==destination)throw Error();
+    localStorage.setItem(key+mode,JSON.stringify(data))
+   }catch{return $('#error').textContent='Could not save this backup here. Nothing was replaced.'}
+   db=data;page='Today';change('Backup restored')
+  })
  }catch{dialog('Invalid backup','<p>Select a Milestone JSON export under 5 MB. Nothing was changed.</p>')}
 };
 function navigate(p){modal.close();page=p;render();window.scrollTo(0,0)}
@@ -522,12 +604,13 @@ document.addEventListener('click',e=>{
   case 'settings':settings();break;
   case 'space':modal.close();load(mode==='demo'?'personal':'demo');notify(mode==='demo'?'Exploring demo goals':'Personal space · Demo goals are kept separately');break;
   case 'range':range=range===7?30:7;render();break;
+  case 'habit':habitForm(g);break;
   case 'goal':goalForm(g);break;
   case 'detail':detail(g);break;
   case 'task':taskForm(t);break;
   case 'addFor':taskForm(null,id);break;
   case 'toggle':toggle(t);break;
-  case 'deleteGoal':confirmChange('Delete goal?','This removes the goal, all of its actions, history and rewards.','Delete',()=>{
+  case 'deleteGoal':confirmChange(g.days?'Delete habit?':'Delete goal?',g.days?'This removes the habit and its completion history.':'This removes the goal, all of its actions, history and rewards.','Delete',()=>{
    db.goals=db.goals.filter(v=>v!==g);db.tasks=db.tasks.filter(v=>v.goal!==id);db.logs=db.logs.filter(v=>v.goal!==id);change('Goal removed')
   });break;
   case 'deleteTask':confirmChange('Remove action?','Past completions will be kept.','Remove',()=>{db.tasks=db.tasks.filter(v=>v!==t);change('Action removed')});break;
@@ -538,7 +621,7 @@ document.addEventListener('click',e=>{
   case 'import':$('#upload').click();break;
   case 'share':{
    const goal=findGoal(l.goal);
-   dialog('Share a win',`<p>Copy this message to send to a supporter.</p><textarea rows="4" aria-label="Win message">${esc('I just completed “'+l.title+'” toward my goal “'+goal.title+'”. I’m at '+num(total(goal))+' of '+num(goal.target)+' '+goal.unit+'!')}</textarea>`,null,null,btn('copy',icon('Copy',17)+'Copy message','primary'));break
+   dialog('Share a win',`<p>Copy this message to send to a supporter.</p><textarea rows="4" aria-label="Win message">${esc(goal.days?'I practiced “'+l.title+'” on '+pretty(l.day)+'. I’ve done this '+entries(goal).length+' times.':'I just completed “'+l.title+'” toward my goal “'+goal.title+'”. I’m at '+num(total(goal))+' of '+num(goal.target)+' '+goal.unit+'!')}</textarea>`,null,null,btn('copy',icon('Copy',17)+'Copy message','primary'));break
   }
   case 'copy':{
    const text=$('textarea');text.select();
@@ -546,11 +629,19 @@ document.addEventListener('click',e=>{
   }
  }
 });
+window.addEventListener('storage',e=>{
+ if(e.key!==key+mode||!e.newValue)return;
+ try{
+  const incoming=JSON.parse(e.newValue);
+  if(!validate(incoming))return;
+  db=workspaces[mode]=incoming;modal.close();render();notify('Updated from another tab')
+ }catch{}
+});
 function refreshDate(){if(today!==date()&&!modal.open){today=date();render()}}
 document.addEventListener('visibilitychange',refreshDate);
 setInterval(refreshDate,30000);
 let initial='demo';
-try{if(localStorage.getItem(key+'space')==='personal')initial='personal'}catch{}
+try{if(((document.cookie||'').match(/(?:^|; *)milestone_space=(personal|demo)/)?.[1]||localStorage.getItem(key+'space'))==='personal')initial='personal'}catch{}
 load(initial);
 
 </script>
